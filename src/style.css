@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #15171c;
+  --color-muted: #646c79;
+  --color-faint: #6f7887;
+  --color-line: #e6e8ec;
+  --color-line-strong: #d4d9e0;
+  --color-canvas: #f7f8fa;
+  --color-panel: #ffffff;
+  --color-accent: #4f46e5;
+  --color-accent-soft: #eef1ff;
+  --color-accent-deep: #3730a3;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* 标题用更紧的字距和更重的字重，看起来更利落。 */
+.display {
+  letter-spacing: -0.03em;
+  line-height: 1.06;
+}
+
+.shot {
+  border: 1px solid var(--color-line);
+  border-radius: 14px;
+  box-shadow:
+    0 1px 2px rgb(21 23 28 / 0.04),
+    0 12px 32px -12px rgb(21 23 28 / 0.18),
+    0 40px 80px -40px rgb(21 23 28 / 0.28);
+}
+
+/* 滚动进场：先淡出一点，进了视口再回来。 */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.shown {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+.grain {
+  background-image: radial-gradient(rgb(21 23 28 / 0.045) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
