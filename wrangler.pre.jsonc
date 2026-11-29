@@ -1,0 +1,13 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // The preview of the site: the same build, on a domain of its own, so it
+  // can be looked at before it goes live.
+  "name": "pre-otter-site",
+  "compatibility_date": "2026-01-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  },
+  "routes": [{ "pattern": "pre-otter.repootter.dev", "custom_domain": true }],
+  "observability": { "enabled": true }
+}

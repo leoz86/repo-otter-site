@@ -1,3 +1,9 @@
 node_modules/
 dist/
 .DS_Store
+
+# 应用安装包放在 GitHub Release，不进仓库。
+/*.dmg
+
+# wrangler 本地状态（R2 本地 MinIO 等）。
+.wrangler/

@@ -1,0 +1,14 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "repootter-site",
+  "compatibility_date": "2026-01-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  },
+  "routes": [
+    { "pattern": "repootter.dev", "custom_domain": true },
+    { "pattern": "www.repootter.dev", "custom_domain": true }
+  ],
+  "observability": { "enabled": true }
+}
