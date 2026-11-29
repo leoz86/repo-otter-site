@@ -7,15 +7,23 @@ import { useI18n } from "../i18n";
  *  the same file when it looks for a newer version. */
 const RECORD = "https://static.repootter.dev/versions.json";
 
-/** One published version. */
+/** One published version. The notes are written in several languages, and
+ *  all of them are shown. */
 interface Release {
   version: string;
   date: string;
-  notes: string[];
+  notes: Record<string, string[]>;
 }
 
+/** NOTE_LANGUAGES are the languages the notes are written in, and the
+ *  order they are shown in. Chinese and English for now. */
+const NOTE_LANGUAGES: { key: string; label: string }[] = [
+  { key: "zh-CN", label: "中文" },
+  { key: "en-US", label: "English" },
+];
+
 /** The record of the versions. */
-interface Record {
+interface VersionRecord {
   latest: string;
   releases: Release[];
 }
@@ -23,13 +31,13 @@ interface Record {
 /** Releases tells what came out, and when. */
 export function Releases() {
   const { t, lang } = useI18n();
-  const [record, setRecord] = useState<Record | null>(null);
+  const [record, setRecord] = useState<VersionRecord | null>(null);
 
   useEffect(() => {
     let alive = true;
     fetch(RECORD)
       .then((res) => (res.ok ? res.json() : null))
-      .then((data: Record | null) => {
+      .then((data: VersionRecord | null) => {
         if (alive && data?.releases?.length) setRecord(data);
       })
       .catch(() => undefined);
@@ -73,15 +81,22 @@ export function Releases() {
                     </span>
                   )}
                 </div>
-                {release.notes.length > 0 && (
-                  <ul className="mt-2 space-y-1">
-                    {release.notes.map((note) => (
-                      <li key={note} className="text-[13px] leading-6 text-muted">
-                        · {note}
-                      </li>
-                    ))}
-                  </ul>
-                )}
+                {NOTE_LANGUAGES.map((lang) => {
+                  const notes = release.notes?.[lang.key] ?? [];
+                  if (notes.length === 0) return null;
+                  return (
+                    <div key={lang.key} className="mt-2">
+                      <div className="text-[11px] text-faint">{lang.label}</div>
+                      <ul className="space-y-1">
+                        {notes.map((note) => (
+                          <li key={note} className="text-[13px] leading-6 text-muted">
+                            · {note}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  );
+                })}
               </div>
             ))}
           </div>
