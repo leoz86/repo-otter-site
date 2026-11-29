@@ -12,6 +12,7 @@ const LINKS: { href: string; key: MessageKey }[] = [
   { href: "#rules", key: "navRules" },
   { href: "#editors", key: "navEditors" },
   { href: "#privacy", key: "navPrivacy" },
+  { href: "#releases", key: "navReleases" },
   { href: "#faq", key: "navFaq" },
 ];
 

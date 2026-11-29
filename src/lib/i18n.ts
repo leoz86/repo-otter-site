@@ -15,6 +15,7 @@ export const zh = {
   navPrivacy: "离线",
   navFaq: "常见问题",
   navDownload: "下载",
+  navReleases: "版本记录",
   navLanguage: "语言",
   navMenu: "菜单",
 
@@ -193,6 +194,11 @@ export const zh = {
   downloadLinuxHint: "下载 .tar.gz，里面有可执行文件与安装脚本；也有 .deb 与 .rpm。",
   downloadMeta: "GPL-3.0 协议开源 · 技术栈识别完全离线 · 版本 0.1.0 beta",
 
+  // 版本记录
+  releasesEyebrow: "版本记录",
+  releasesTitle: "每次更新写了什么",
+  releasesLatest: "最新",
+
   // 常见问题
   faqTitle: "问得最多的几个",
   faq1q: "它会修改我的项目吗？",
@@ -252,6 +258,7 @@ export const en: Record<MessageKey, string> = {
   navPrivacy: "Offline",
   navFaq: "FAQ",
   navDownload: "Download",
+  navReleases: "Releases",
   navLanguage: "Language",
   navMenu: "Menu",
 
@@ -426,6 +433,10 @@ export const en: Record<MessageKey, string> = {
   downloadWindowsHint: "Download the .exe installer and run it.",
   downloadLinuxHint: "Download the .tar.gz — it has the executable and an install script; .deb and .rpm are there too.",
   downloadMeta: "Open source under the GPL-3.0 licence · stack detection is fully offline · version 0.1.0 beta",
+
+  releasesEyebrow: "Release history",
+  releasesTitle: "What changed in every release",
+  releasesLatest: "Latest",
 
   faqTitle: "The questions we hear most",
   faq1q: "Does it change my projects?",

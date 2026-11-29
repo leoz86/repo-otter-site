@@ -5,6 +5,7 @@ import { Showcase } from "./components/Showcase";
 import { Privacy } from "./components/Privacy";
 import { DownloadSection } from "./components/Download";
 import { Faq } from "./components/Faq";
+import { Releases } from "./components/Releases";
 import { Footer } from "./components/Footer";
 import { EditorLogos } from "./components/EditorLogos";
 
@@ -107,6 +108,8 @@ export default function App() {
 
         <Privacy />
         <DownloadSection />
+        <Releases />
+
         <Faq />
       </main>
 
