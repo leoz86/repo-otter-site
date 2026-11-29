@@ -27,7 +27,7 @@ export const zh = {
     "獭库扫一遍你指定的目录，把每个项目的名字、体积、技术栈、README、目录结构和提交记录摆到一张桌子上；看完还能算清能腾出多少空间。数据只在你本机，不上传、不联网。",
   heroCta1: "下载安装包",
   heroCta2: "看看它能做什么",
-  heroMeta: "版本 0.1.0 beta · 六个平台的安装包 · 无需安装依赖",
+  heroMeta: "版本 0.1.1 beta · 六个平台的安装包 · 无需安装依赖",
   heroStat1k: "十几 MB",
   heroStat1v: "每个平台的安装包，装完即用",
   heroStat2k: "0 次",
@@ -192,7 +192,7 @@ export const zh = {
   downloadMacHint: "下载 .dmg，拖进「应用程序」就能用。",
   downloadWindowsHint: "下载 .exe 安装包，双击安装。",
   downloadLinuxHint: "下载 .tar.gz，里面有可执行文件与安装脚本；也有 .deb 与 .rpm。",
-  downloadMeta: "GPL-3.0 协议开源 · 技术栈识别完全离线 · 版本 0.1.0 beta",
+  downloadMeta: "GPL-3.0 协议开源 · 技术栈识别完全离线 · 版本 0.1.1 beta",
 
   // 版本记录
   releasesEyebrow: "版本记录",
@@ -269,7 +269,7 @@ export const en: Record<MessageKey, string> = {
     "RepoOtter walks the directories you point it at and lays out every project — name, size, stack, README, tree and commit history — on one table. Then it tells you how much space you could get back. Your data never leaves the machine.",
   heroCta1: "Download",
   heroCta2: "See what it does",
-  heroMeta: "Version 0.1.0 beta · installers for six platforms · nothing to install first",
+  heroMeta: "Version 0.1.1 beta · installers for six platforms · nothing to install first",
   heroStat1k: "A dozen MB",
   heroStat1v: "per platform, ready to run",
   heroStat2k: "0",
@@ -432,7 +432,7 @@ export const en: Record<MessageKey, string> = {
   downloadMacHint: "Download the .dmg and drag it into Applications.",
   downloadWindowsHint: "Download the .exe installer and run it.",
   downloadLinuxHint: "Download the .tar.gz — it has the executable and an install script; .deb and .rpm are there too.",
-  downloadMeta: "Open source under the GPL-3.0 licence · stack detection is fully offline · version 0.1.0 beta",
+  downloadMeta: "Open source under the GPL-3.0 licence · stack detection is fully offline · version 0.1.1 beta",
 
   releasesEyebrow: "Release history",
   releasesTitle: "What changed in every release",
