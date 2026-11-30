@@ -21,7 +21,7 @@ export function Footer() {
         <div className="grid gap-10 lg:grid-cols-[1.2fr_1fr]">
           <div>
             <div className="flex items-center gap-2.5">
-              <img src="https://static.repootter.dev/images/icon-small.png" alt="" className="h-8 w-8 rounded-[9px]" />
+              <img src="/images/icon-small.png" alt="" className="h-8 w-8 rounded-[9px]" />
               <span className="text-[15px] font-semibold tracking-tight">{t("brand")}</span>
             </div>
             <p className="mt-4 max-w-sm text-[13px] leading-6 text-muted">{t("footerDesc")}</p>
@@ -42,6 +42,15 @@ export function Footer() {
             </ul>
             <p className="mt-5 text-[12px] leading-6 text-faint">{t("footerOssNote")}</p>
           </div>
+        </div>
+
+        <div className="mt-10 border-t border-line pt-5">
+          <a
+            href="https://github.com/leoz86/repo-otter"
+            className="text-[13px] text-muted underline underline-offset-4 transition hover:text-accent"
+          >
+            GitHub · leoz86/repo-otter
+          </a>
         </div>
       </div>
     </footer>

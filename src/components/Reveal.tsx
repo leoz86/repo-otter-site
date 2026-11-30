@@ -11,15 +11,18 @@ export function Reveal({
   delay?: number;
 }) {
   const ref = useRef<HTMLDivElement | null>(null);
-  const [shown, setShown] = useState(false);
+  const [shown, setShown] = useState("visible");
 
   useEffect(() => {
     const element = ref.current;
-    if (!element) return;
+    if (!element || typeof IntersectionObserver === "undefined") return;
+    const bounds = element.getBoundingClientRect();
+    if (bounds.top < window.innerHeight) return;
+    setShown("pending");
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries[0]?.isIntersecting) {
-          setShown(true);
+          setShown("shown");
           observer.disconnect();
         }
       },
@@ -32,7 +35,7 @@ export function Reveal({
   return (
     <div
       ref={ref}
-      className={`reveal ${shown ? "shown" : ""} ${className}`}
+      className={`reveal ${shown} ${className}`}
       style={{ transitionDelay: `${delay}ms` }}
     >
       {children}

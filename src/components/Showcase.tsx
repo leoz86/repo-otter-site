@@ -10,8 +10,8 @@ interface Props {
   /** title is the headline, one line per entry. */
   title: [MessageKey, MessageKey];
   text: MessageKey;
-  /** points are the three things the section says. */
-  points: { title: MessageKey; text: MessageKey }[];
+  /** Optional details supporting the section. */
+  points?: { title: MessageKey; text: MessageKey }[];
   image: string;
   alt: MessageKey;
   /** flip puts the image on the left. */
@@ -24,7 +24,7 @@ export function Showcase({ id, eyebrow, title, text, points, image, alt, flip, e
   const { t } = useI18n();
 
   return (
-    <section id={id} className="py-20 sm:py-24">
+    <section id={id} className="showcase py-20 sm:py-24">
       <div className="mx-auto max-w-6xl px-5">
         <div
           className={`grid items-center gap-12 lg:grid-cols-2 ${
@@ -41,19 +41,21 @@ export function Showcase({ id, eyebrow, title, text, points, image, alt, flip, e
               {t(title[1])}
             </h2>
             <p className="mt-4 text-[15px] leading-7 text-muted">{t(text)}</p>
-            <dl className="mt-8 space-y-5">
-              {points.map((point) => (
-                <div key={point.title}>
-                  <dt className="text-[14px] font-semibold">{t(point.title)}</dt>
-                  <dd className="mt-1 text-[13.5px] leading-6 text-muted">{t(point.text)}</dd>
-                </div>
-              ))}
-            </dl>
+            {points && (
+              <dl className="mt-8 space-y-5">
+                {points.map((point) => (
+                  <div key={point.title}>
+                    <dt className="text-[14px] font-semibold">{t(point.title)}</dt>
+                    <dd className="mt-1 text-[13.5px] leading-6 text-muted">{t(point.text)}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
             {extra}
           </Reveal>
 
-          <Reveal delay={100}>
-            <img src={image} alt={t(alt)} className="shot w-full" loading="lazy" />
+          <Reveal delay={100} className="showcase-frame">
+            <img src={image} alt={t(alt)} className="shot w-full" loading="lazy" width={1200} height={768} />
           </Reveal>
         </div>
       </div>

@@ -46,7 +46,6 @@ export function Releases() {
     };
   }, []);
 
-  if (!record) return null;
 
   return (
     <section id="releases" className="py-20 sm:py-24">
@@ -60,47 +59,53 @@ export function Releases() {
           </h2>
         </Reveal>
 
-        <Reveal delay={80}>
-          <div className="mt-10 space-y-3">
-            {record.releases.map((release) => (
-              <div
-                key={release.version}
-                className="rounded-2xl border border-line bg-panel px-5 py-4"
-              >
-                <div className="flex flex-wrap items-center gap-2">
-                  <Tag size={13} className="text-accent" />
-                  <span className="text-[14px] font-medium">v{release.version}</span>
-                  {release.version === record.latest && (
-                    <span className="rounded-md bg-accent-soft px-1.5 py-0.5 text-[10px] text-accent">
-                      {t("releasesLatest")}
-                    </span>
-                  )}
-                  {release.date && (
-                    <span className="text-[11px] text-faint">
-                      {new Date(release.date).toLocaleDateString(lang === "en-US" ? "en-US" : "zh-CN")}
-                    </span>
-                  )}
+        {record ? (
+          <Reveal delay={80}>
+            <div className="mt-10 space-y-3">
+              {record.releases.map((release) => (
+                <div
+                  key={release.version}
+                  className="rounded-2xl border border-line bg-panel px-5 py-4"
+                >
+                  <div className="flex flex-wrap items-center gap-2">
+                    <Tag size={13} className="text-accent" />
+                    <span className="text-[14px] font-medium">v{release.version}</span>
+                    {release.version === record.latest && (
+                      <span className="rounded-md bg-accent-soft px-1.5 py-0.5 text-[10px] text-accent">
+                        {t("releasesLatest")}
+                      </span>
+                    )}
+                    {release.date && (
+                      <span className="text-[11px] text-faint">
+                        {new Date(release.date).toLocaleDateString(lang === "en-US" ? "en-US" : "zh-CN")}
+                      </span>
+                    )}
+                  </div>
+                  {NOTE_LANGUAGES.map((lang) => {
+                    const notes = release.notes?.[lang.key] ?? [];
+                    if (notes.length === 0) return null;
+                    return (
+                      <div key={lang.key} className="mt-2">
+                        <div className="text-[11px] text-faint">{lang.label}</div>
+                        <ul className="space-y-1">
+                          {notes.map((note) => (
+                            <li key={note} className="text-[13px] leading-6 text-muted">
+                              · {note}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    );
+                  })}
                 </div>
-                {NOTE_LANGUAGES.map((lang) => {
-                  const notes = release.notes?.[lang.key] ?? [];
-                  if (notes.length === 0) return null;
-                  return (
-                    <div key={lang.key} className="mt-2">
-                      <div className="text-[11px] text-faint">{lang.label}</div>
-                      <ul className="space-y-1">
-                        {notes.map((note) => (
-                          <li key={note} className="text-[13px] leading-6 text-muted">
-                            · {note}
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  );
-                })}
-              </div>
-            ))}
-          </div>
-        </Reveal>
+              ))}
+            </div>
+          </Reveal>
+        ) : (
+          <a className="mt-4 inline-block text-sm text-accent underline" href={RECORD}>
+            {t("releasesSource")}
+          </a>
+        )}
       </div>
     </section>
   );

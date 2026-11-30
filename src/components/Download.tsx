@@ -90,7 +90,7 @@ export function DownloadSection() {
     <section id="download" className="py-20 sm:py-24">
       <div className="mx-auto max-w-4xl px-5">
         <Reveal>
-          <div className="relative overflow-hidden rounded-3xl bg-ink px-6 py-12 text-center sm:px-14 sm:py-14">
+          <div className="relative overflow-hidden rounded-3xl border border-line-strong bg-panel px-6 py-12 text-center sm:px-14 sm:py-14">
             <div
               className="pointer-events-none absolute inset-0 opacity-70"
               style={{
@@ -100,7 +100,7 @@ export function DownloadSection() {
             />
             <div className="relative">
               <img
-                src="https://static.repootter.dev/images/icon-small.png"
+                src="/images/icon-small.png"
                 alt=""
                 className="mx-auto h-14 w-14 rounded-2xl shadow-xl shadow-black/30"
               />
@@ -117,8 +117,9 @@ export function DownloadSection() {
                   <button
                     key={item.key}
                     onClick={() => setPlatform(item.key)}
-                    className={`flex items-center gap-1.5 rounded-lg px-4 py-1.5 text-[13px] font-medium transition ${
-                      platform === item.key ? "bg-white text-ink" : "text-white/70 hover:text-white"
+                    aria-pressed={platform === item.key}
+                    className={`flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-[13px] sm:px-4 font-medium transition ${
+                      platform === item.key ? "bg-action text-white" : "text-white/70 hover:text-white"
                     }`}
                   >
                     <item.Icon size={13} />
@@ -133,24 +134,24 @@ export function DownloadSection() {
                   <a
                     key={build.name}
                     href={`${RELEASE}/${build.name}`}
-                    className="flex items-center gap-3 rounded-xl bg-white px-4 py-3 text-left transition hover:bg-white/90"
+                    className="flex items-center gap-3 rounded-xl border border-line bg-elevated px-4 py-3 text-left transition hover:border-accent"
                   >
-                    <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-ink/5">
-                      <Download size={15} className="text-ink" />
+                    <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-accent-soft">
+                      <Download size={15} className="text-accent" />
                     </span>
                     <span className="min-w-0 flex-1">
                       <span className="block text-[14px] font-medium text-ink">
                         {current.label} · {build.label}
                       </span>
-                      <span className="block truncate text-[11px] text-ink/50">{build.name}</span>
+                      <span className="block truncate text-[11px] text-muted">{build.name}</span>
                     </span>
-                    <span className="shrink-0 text-[12px] tabular-nums text-ink/50">{build.size}</span>
+                    <span className="shrink-0 text-[12px] tabular-nums text-muted">{build.size}</span>
                   </a>
                 ))}
               </div>
 
-              <p className="mt-5 text-[12px] text-white/40">{t(current.hint)}</p>
-              <p className="mt-2 text-[12px] text-white/40">{t("downloadMeta")}</p>
+              <p className="mt-5 text-[12px] text-muted">{t(current.hint)}</p>
+              <p className="mt-2 text-[12px] text-muted">{t("downloadMeta")}</p>
             </div>
           </div>
         </Reveal>
