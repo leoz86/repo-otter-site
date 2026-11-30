@@ -26,7 +26,7 @@ export const zh = {
   heroText: "扫描本机目录，查看 Git 仓库、技术栈、提交记录和磁盘占用。扫描和分析都在本机完成。",
   heroCta1: "下载安装包",
   heroCta2: "预览应用界面",
-  heroMeta: "0.1.1 beta · GPL-3.0 开源",
+  heroMeta: "0.1.2 beta · GPL-3.0 开源",
 
   // 功能
   featuresTitle: "从找到仓库到打开项目",
@@ -113,7 +113,7 @@ export const zh = {
   downloadMacHint: "下载 .dmg，拖进「应用程序」就能用。",
   downloadWindowsHint: "下载 .exe 安装包，双击安装。",
   downloadLinuxHint: "下载 .tar.gz，解压后可找到可执行文件和安装脚本。",
-  downloadMeta: "GPL-3.0 开源 · 0.1.1 beta",
+  downloadMeta: "GPL-3.0 开源 · 0.1.2 beta",
 
   // 版本记录
   releasesEyebrow: "版本记录",
@@ -187,7 +187,7 @@ export const en: Record<MessageKey, string> = {
   heroText: "Scan local folders to see your Git repositories, tech stacks, commit history, and disk usage. Scanning and analysis run on your computer.",
   heroCta1: "Download",
   heroCta2: "Preview the app",
-  heroMeta: "0.1.1 beta · Open source under GPL-3.0",
+  heroMeta: "0.1.2 beta · Open source under GPL-3.0",
 
   featuresTitle: "From finding a repo to opening it",
   feature1t: "Find Git repositories",
@@ -265,7 +265,7 @@ export const en: Record<MessageKey, string> = {
   downloadMacHint: "Download the .dmg and drag it into Applications.",
   downloadWindowsHint: "Download the .exe installer and run it.",
   downloadLinuxHint: "Download and extract the .tar.gz to find the executable and install script.",
-  downloadMeta: "GPL-3.0 · 0.1.1 beta",
+  downloadMeta: "GPL-3.0 · 0.1.2 beta",
 
   releasesEyebrow: "Release history",
   releasesTitle: "What’s new",
