@@ -6,7 +6,8 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { LANGUAGES, TITLES, translate, type Lang, type MessageKey } from "./lib/i18n";
+import { useLocation } from "react-router-dom";
+import { LANGUAGES, RELEASE_TITLES, TITLES, translate, type Lang, type MessageKey } from "./lib/i18n";
 
 /** The language of the site, and the text in it. */
 interface I18nValue {
@@ -35,6 +36,7 @@ function readLang(): Lang {
 
 export function I18nProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Lang>(readLang);
+  const { pathname } = useLocation();
 
   // The language is written down, and the page says which one it is in.
   useEffect(() => {
@@ -44,8 +46,14 @@ export function I18nProvider({ children }: { children: ReactNode }) {
       // Not being able to remember it is no reason to stop.
     }
     document.documentElement.lang = lang === "en-US" ? "en" : "zh-CN";
-    document.title = TITLES[lang];
   }, [lang]);
+
+  // The title says which page is open: the release history has one of
+  // its own.
+  useEffect(() => {
+    const releases = pathname.startsWith("/releases");
+    document.title = releases ? RELEASE_TITLES[lang] : TITLES[lang];
+  }, [lang, pathname]);
 
   const value = useMemo<I18nValue>(
     () => ({

@@ -1,62 +1,26 @@
-import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { Tag } from "lucide-react";
 import { Reveal } from "./Reveal";
 import { useI18n } from "../i18n";
+import { NOTE_LANGUAGES, RECORD, useVersions } from "../lib/versions";
 
-/** RECORD is where the record of the versions is published. The app reads
- *  the same file when it looks for a newer version. */
-const RECORD = "https://static.repootter.dev/versions.json";
-
-/** One published version. The notes are written in several languages, and
- *  all of them are shown. */
-interface Release {
-  version: string;
-  date: string;
-  notes: Record<string, string[]>;
-}
-
-/** NOTE_LANGUAGES are the languages the notes are written in, and the
- *  order they are shown in. Chinese and English for now. */
-const NOTE_LANGUAGES: { key: string; label: string }[] = [
-  { key: "zh-CN", label: "中文" },
-  { key: "en-US", label: "English" },
-];
-
-/** The record of the versions. */
-interface VersionRecord {
-  latest: string;
-  releases: Release[];
-}
-
-/** Releases tells what came out, and when. */
-export function Releases() {
+/** ReleasesPage is the page of the release history. It has a path of its
+ *  own, so that the home page does not have to carry the whole record. */
+export function ReleasesPage() {
   const { t, lang } = useI18n();
-  const [record, setRecord] = useState<VersionRecord | null>(null);
-
-  useEffect(() => {
-    let alive = true;
-    fetch(RECORD)
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data: VersionRecord | null) => {
-        if (alive && data?.releases?.length) setRecord(data);
-      })
-      .catch(() => undefined);
-    return () => {
-      alive = false;
-    };
-  }, []);
-
+  const record = useVersions();
 
   return (
-    <section id="releases" className="py-20 sm:py-24">
+    <main className="pt-28 pb-24 sm:pt-32">
       <div className="mx-auto max-w-3xl px-5">
         <Reveal>
           <span className="text-[12px] font-semibold tracking-wider text-accent uppercase">
             {t("releasesEyebrow")}
           </span>
-          <h2 className="display mt-3 text-[30px] font-semibold sm:text-[38px]">
+          <h1 className="display mt-3 text-[30px] font-semibold sm:text-[38px]">
             {t("releasesTitle")}
-          </h2>
+          </h1>
+          <p className="mt-4 text-[14px] leading-7 text-muted">{t("releasesPageText")}</p>
         </Reveal>
 
         {record ? (
@@ -77,16 +41,18 @@ export function Releases() {
                     )}
                     {release.date && (
                       <span className="text-[11px] text-faint">
-                        {new Date(release.date).toLocaleDateString(lang === "en-US" ? "en-US" : "zh-CN")}
+                        {new Date(release.date).toLocaleDateString(
+                          lang === "en-US" ? "en-US" : "zh-CN",
+                        )}
                       </span>
                     )}
                   </div>
-                  {NOTE_LANGUAGES.map((lang) => {
-                    const notes = release.notes?.[lang.key] ?? [];
+                  {NOTE_LANGUAGES.map((noteLang) => {
+                    const notes = release.notes?.[noteLang.key] ?? [];
                     if (notes.length === 0) return null;
                     return (
-                      <div key={lang.key} className="mt-2">
-                        <div className="text-[11px] text-faint">{lang.label}</div>
+                      <div key={noteLang.key} className="mt-2">
+                        <div className="text-[11px] text-faint">{noteLang.label}</div>
                         <ul className="space-y-1">
                           {notes.map((note) => (
                             <li key={note} className="text-[13px] leading-6 text-muted">
@@ -106,7 +72,26 @@ export function Releases() {
             {t("releasesSource")}
           </a>
         )}
+
+        <Reveal delay={120}>
+          <div className="mt-10 flex flex-wrap items-center gap-3">
+            <Link
+              to="/"
+              className="rounded-lg bg-action px-4 py-2.5 text-[13px] font-medium text-white transition hover:bg-accent-deep"
+            >
+              {t("releasesBackHome")}
+            </Link>
+            <a
+              href={RECORD}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[13px] text-muted underline underline-offset-4 transition hover:text-accent"
+            >
+              {t("releasesSource")}
+            </a>
+          </div>
+        </Reveal>
       </div>
-    </section>
+    </main>
   );
 }

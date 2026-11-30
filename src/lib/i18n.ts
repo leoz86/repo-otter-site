@@ -120,6 +120,10 @@ export const zh = {
   releasesTitle: "更新记录",
   releasesLatest: "最新",
   releasesSource: "查看版本记录源文件",
+  releasesPageText: "每一个发布的版本都记在这里，改了什么、什么时候发的，一页看完。",
+  releasesViewAll: "查看全部更新记录",
+  releasesTeaserText: "最新版本改了什么，完整的更新记录在单独的页面里。",
+  releasesBackHome: "回到首页",
 
   // 常见问题
   faqTitle: "常见问题",
@@ -271,6 +275,11 @@ export const en: Record<MessageKey, string> = {
   releasesTitle: "What’s new",
   releasesLatest: "Latest",
   releasesSource: "View the release data",
+  releasesPageText:
+    "Every published version is written down here: what it changed, and when it came out.",
+  releasesViewAll: "See the whole release history",
+  releasesTeaserText: "What the newest version changed. The whole history has a page of its own.",
+  releasesBackHome: "Back to the home page",
 
   faqTitle: "Frequently asked questions",
   faq1q: "Does it change my projects?",
@@ -312,10 +321,17 @@ export const en: Record<MessageKey, string> = {
 /** The languages the site speaks. */
 export type Lang = "zh-CN" | "en-US";
 
-/** TITLES are the titles of the page, one per language. */
+/** TITLES are the titles of the pages, one per language. The release
+ *  history has a page of its own, and so a title of its own. */
 export const TITLES: Record<Lang, string> = {
   "zh-CN": "獭库 RepoOtter · 本地 Git 仓库管理",
   "en-US": "RepoOtter · Manage local Git repositories",
+};
+
+/** RELEASE_TITLES are the titles of the page of the release history. */
+export const RELEASE_TITLES: Record<Lang, string> = {
+  "zh-CN": "更新记录 · 獭库 RepoOtter",
+  "en-US": "Release history · RepoOtter",
 };
 
 /** LANGUAGES are the languages, with the name they are called by. */
