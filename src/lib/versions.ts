@@ -32,7 +32,9 @@ export function useVersions(): VersionRecord | null {
 
   useEffect(() => {
     let alive = true;
-    fetch(RECORD)
+    // The record changes with every release, so the browser must not keep
+    // an old copy of it: the answer is fetched fresh every time.
+    fetch(RECORD, { cache: "no-store" })
       .then((res) => (res.ok ? res.json() : null))
       .then((data: VersionRecord | null) => {
         if (alive && data?.releases?.length) setRecord(data);
