@@ -29,12 +29,12 @@ const PLATFORMS: {
     hint: "downloadMacHint",
     builds: [
       {
-        name: "repo-otter-0.1.2-beta-arm64.dmg",
+        name: "repo-otter-0.1.3-beta-arm64.dmg",
         label: "Apple Silicon",
         size: "9.8 MB",
       },
       {
-        name: "repo-otter-0.1.2-beta-amd64.dmg",
+        name: "repo-otter-0.1.3-beta-amd64.dmg",
         label: "Intel",
         size: "10.6 MB",
       },
@@ -47,12 +47,12 @@ const PLATFORMS: {
     hint: "downloadWindowsHint",
     builds: [
       {
-        name: "repo-otter-setup-0.1.2-beta-amd64.exe",
+        name: "repo-otter-setup-0.1.3-beta-amd64.exe",
         label: "x64",
         size: "8.3 MB",
       },
       {
-        name: "repo-otter-setup-0.1.2-beta-arm64.exe",
+        name: "repo-otter-setup-0.1.3-beta-arm64.exe",
         label: "arm64",
         size: "7.5 MB",
       },
@@ -65,12 +65,12 @@ const PLATFORMS: {
     hint: "downloadLinuxHint",
     builds: [
       {
-        name: "repo-otter-0.1.2-beta-linux-amd64.tar.gz",
+        name: "repo-otter-0.1.3-beta-linux-amd64.tar.gz",
         label: "x64",
         size: "10.6 MB",
       },
       {
-        name: "repo-otter-0.1.2-beta-linux-arm64.tar.gz",
+        name: "repo-otter-0.1.3-beta-linux-arm64.tar.gz",
         label: "arm64",
         size: "9.9 MB",
       },
