@@ -1,5 +1,5 @@
-export const APP_VERSION = "0.1.6-beta";
-export const APP_VERSION_DISPLAY = "0.1.6 beta";
+export const APP_VERSION = "0.1.7-beta";
+export const APP_VERSION_DISPLAY = "0.1.7 beta";
 export const RELEASE_BASE_URL = "https://releases.repootter.dev";
 
 export type OsKey = "mac-arm" | "mac-intel" | "win" | "linux";
