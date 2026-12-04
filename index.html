@@ -1,22 +1,33 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" class="dark scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>獭库 RepoOtter · 本地 Git 仓库管理</title>
+    <title>獭库 RepoOtter · 散落本机的代码仓库，一处找齐、一键瘦身</title>
     <meta
       name="description"
-      content="獭库扫描本机目录里的项目：名称、占用空间、技术栈、README、目录结构、提交记录。完全离线，不上传任何数据。"
+      content="毫秒级离线扫描本机代码仓库，看穿 18MB 源码 vs 680MB 依赖与构建垃圾的虚胖真相，揪出重复 clone、僵尸项目与 qwen3-8b.gguf 等超大残留文件。仅 9.8 MB，GPL-3.0 开源。"
     />
-    <meta name="theme-color" content="#080e19" />
+    <meta name="theme-color" content="#09090B" />
     <link rel="icon" href="/images/icon-small.png" />
     <link rel="apple-touch-icon" href="/images/icon-small.png" />
-    <meta property="og:title" content="獭库 RepoOtter · 本地 Git 仓库管理" />
-    <meta property="og:description" content="项目名称、占用空间、技术栈、README、目录结构、提交记录，一个工具全看完。完全离线。" />
+    <meta property="og:title" content="獭库 RepoOtter · 散落本机的代码仓库，一处找齐、一键瘦身" />
+    <meta
+      property="og:description"
+      content="毫秒级离线扫描本机代码仓库，看穿 18MB 源码 vs 680MB 依赖与构建垃圾的虚胖真相，仅 9.8 MB，GPL-3.0 开源。"
+    />
     <meta property="og:image" content="https://www.repootter.dev/images/app-list-v4.webp" />
     <meta property="og:type" content="website" />
+
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
   </head>
-  <body>
+  <body class="antialiased bg-[#F8FAFC] text-slate-900 dark:bg-[#09090B] dark:text-zinc-100 selection:bg-indigo-500/20 selection:text-indigo-600 dark:selection:text-indigo-300">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

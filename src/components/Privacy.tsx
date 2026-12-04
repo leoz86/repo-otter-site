@@ -1,54 +1,103 @@
-import { Check } from "lucide-react";
-import { Reveal } from "./Reveal";
 import { useI18n } from "../i18n";
-import type { MessageKey } from "../lib/i18n";
-
-const ITEMS: { title: MessageKey; text: MessageKey }[] = [
-  { title: "privacyItem1t", text: "privacyItem1d" },
-  { title: "privacyItem2t", text: "privacyItem2d" },
-  { title: "privacyItem3t", text: "privacyItem3d" },
-  { title: "privacyItem4t", text: "privacyItem4d" },
-];
 
 export function Privacy() {
   const { t } = useI18n();
 
   return (
-    <section id="privacy" className="py-20 sm:py-24">
-      <div className="mx-auto max-w-6xl px-5">
-        <div className="rounded-3xl border border-line bg-panel p-8 sm:p-12">
-          <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr]">
-            <Reveal>
-              <span className="text-[12px] font-semibold tracking-wider text-accent uppercase">
-                {t("privacyEyebrow")}
-              </span>
-              <h2 className="display mt-3 text-[30px] font-semibold sm:text-[38px]">
-                {t("privacyTitle1")}
-                <br />
-                {t("privacyTitle2")}
-              </h2>
-              <p className="mt-4 text-[15px] leading-7 text-muted">{t("privacyText")}</p>
-              <div className="mt-8 inline-flex items-center gap-2 rounded-xl border border-line bg-canvas px-4 py-3">
-                <span className="grid h-7 w-7 place-items-center rounded-lg bg-emerald-500/12 text-emerald-600">
-                  <Check size={15} />
-                </span>
-                <span className="text-[13px] text-muted">{t("privacyBadge")}</span>
-              </div>
-            </Reveal>
+    <section
+      id="privacy"
+      className="py-20 sm:py-28 bg-[#F8FAFC] dark:bg-[#09090B] border-t border-slate-200/80 dark:border-zinc-800/80 transition-colors"
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center max-w-2xl mx-auto mb-14">
+          <span className="text-xs font-mono font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+            ARCHITECTURE &amp; PRIVACY
+          </span>
+          <h2 className="mt-2 text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+            {t("privTitle")}
+          </h2>
+          <p className="mt-3 text-slate-600 dark:text-zinc-400 text-sm sm:text-base">
+            {t("privDesc")}
+          </p>
+        </div>
 
-            <Reveal delay={100}>
-              <ul className="grid gap-4 sm:grid-cols-2">
-                {ITEMS.map((item) => (
-                  <li key={item.title} className="rounded-2xl border border-line bg-canvas p-5">
-                    <span className="grid h-8 w-8 place-items-center rounded-lg bg-accent-soft text-accent">
-                      <Check size={15} />
-                    </span>
-                    <h3 className="mt-4 text-[14px] font-semibold">{t(item.title)}</h3>
-                    <p className="mt-1.5 text-[13px] leading-6 text-muted">{t(item.text)}</p>
-                  </li>
-                ))}
-              </ul>
-            </Reveal>
+        {/* 4 大核心支柱 */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-12">
+          <div className="p-6 rounded-2xl bg-white border border-slate-200/90 dark:bg-[#121216] dark:border-zinc-800">
+            <div className="text-xs font-mono font-bold text-indigo-600 dark:text-indigo-400 mb-2">
+              01 / READ-ONLY
+            </div>
+            <h3 className="text-base font-bold text-slate-900 dark:text-white mb-2">
+              {t("p1Title")}
+            </h3>
+            <p className="text-xs text-slate-600 dark:text-zinc-400 leading-relaxed">
+              {t("p1Desc")}
+            </p>
+          </div>
+
+          <div className="p-6 rounded-2xl bg-white border border-slate-200/90 dark:bg-[#121216] dark:border-zinc-800">
+            <div className="text-xs font-mono font-bold text-emerald-600 dark:text-emerald-400 mb-2">
+              02 / 100% OFFLINE
+            </div>
+            <h3 className="text-base font-bold text-slate-900 dark:text-white mb-2">
+              {t("p2Title")}
+            </h3>
+            <p className="text-xs text-slate-600 dark:text-zinc-400 leading-relaxed">
+              {t("p2Desc")}
+            </p>
+          </div>
+
+          <div className="p-6 rounded-2xl bg-white border border-slate-200/90 dark:bg-[#121216] dark:border-zinc-800">
+            <div className="text-xs font-mono font-bold text-amber-600 dark:text-amber-400 mb-2">
+              03 / NATIVE 9.8MB
+            </div>
+            <h3 className="text-base font-bold text-slate-900 dark:text-white mb-2">
+              {t("p3Title")}
+            </h3>
+            <p className="text-xs text-slate-600 dark:text-zinc-400 leading-relaxed">
+              {t("p3Desc")}
+            </p>
+          </div>
+
+          <div className="p-6 rounded-2xl bg-white border border-slate-200/90 dark:bg-[#121216] dark:border-zinc-800">
+            <div className="text-xs font-mono font-bold text-purple-600 dark:text-purple-400 mb-2">
+              04 / GPL-3.0 OSS
+            </div>
+            <h3 className="text-base font-bold text-slate-900 dark:text-white mb-2">
+              {t("p4Title")}
+            </h3>
+            <p className="text-xs text-slate-600 dark:text-zinc-400 leading-relaxed">
+              {t("p4Desc")}
+            </p>
+          </div>
+        </div>
+
+        {/* 开源技术栈价值说明 */}
+        <div className="p-6 rounded-2xl bg-white border border-slate-200/90 dark:bg-[#121216] dark:border-zinc-800">
+          <div className="text-xs font-mono font-bold text-slate-400 dark:text-zinc-500 uppercase tracking-wider mb-4">
+            {t("ossCreditsTitle")}
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
+            <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/80 dark:bg-zinc-900 dark:border-zinc-800">
+              <div className="font-mono font-bold text-indigo-600 dark:text-indigo-400 mb-1">go-git</div>
+              <div className="text-slate-600 dark:text-zinc-400">{t("ossGit")}</div>
+            </div>
+            <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/80 dark:bg-zinc-900 dark:border-zinc-800">
+              <div className="font-mono font-bold text-emerald-600 dark:text-emerald-400 mb-1">go-enry</div>
+              <div className="text-slate-600 dark:text-zinc-400">{t("ossEnry")}</div>
+            </div>
+            <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/80 dark:bg-zinc-900 dark:border-zinc-800">
+              <div className="font-mono font-bold text-amber-600 dark:text-amber-400 mb-1">d3-hierarchy</div>
+              <div className="text-slate-600 dark:text-zinc-400">{t("ossD3")}</div>
+            </div>
+            <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/80 dark:bg-zinc-900 dark:border-zinc-800">
+              <div className="font-mono font-bold text-sky-600 dark:text-sky-400 mb-1">mygo</div>
+              <div className="text-slate-600 dark:text-zinc-400">{t("ossMygo")}</div>
+            </div>
+            <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/80 dark:bg-zinc-900 dark:border-zinc-800">
+              <div className="font-mono font-bold text-purple-600 dark:text-purple-400 mb-1">Material Icons</div>
+              <div className="text-slate-600 dark:text-zinc-400">{t("ossIcons")}</div>
+            </div>
           </div>
         </div>
       </div>

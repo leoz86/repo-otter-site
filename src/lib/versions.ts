@@ -1,11 +1,13 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 /** RECORD is where the record of the versions is published. The app reads
  *  the same file when it looks for a newer version. */
 export const RECORD = "https://static.repootter.dev/versions.json";
 
-/** One published version. The notes are written in several languages, and
- *  all of them are shown. */
+/** Local Vite dev/preview proxy path to avoid CORS issues on localhost. */
+const LOCAL_PROXY = "/_versions.json";
+
+/** One published version. The notes are written in several languages. */
 export interface Release {
   version: string;
   date: string;
@@ -25,25 +27,71 @@ export interface VersionRecord {
   releases: Release[];
 }
 
-/** useVersions reads the record of the versions from the website. It is
- *  null until the record has arrived. */
-export function useVersions(): VersionRecord | null {
+export interface VersionsState {
+  record: VersionRecord | null;
+  loading: boolean;
+  error: boolean;
+  reload: () => void;
+}
+
+function isLocalHost(): boolean {
+  if (typeof window === "undefined") return false;
+  const host = window.location.hostname;
+  return host === "localhost" || host === "127.0.0.1" || host === "[::1]";
+}
+
+async function fetchJson(url: string): Promise<VersionRecord | null> {
+  const res = await fetch(url, { cache: "no-store" });
+  if (!res.ok) return null;
+  const contentType = res.headers.get("content-type") ?? "";
+  if (!contentType.includes("json")) return null;
+  const data = (await res.json()) as VersionRecord | null;
+  return data?.releases?.length ? data : null;
+}
+
+/** useVersions reads the record of the versions from the remote endpoint. */
+export function useVersions(): VersionsState {
   const [record, setRecord] = useState<VersionRecord | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+
+  const reload = useCallback(() => {
+    setAttempt((n) => n + 1);
+  }, []);
 
   useEffect(() => {
     let alive = true;
-    // The record changes with every release, so the browser must not keep
-    // an old copy of it: the answer is fetched fresh every time.
-    fetch(RECORD, { cache: "no-store" })
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data: VersionRecord | null) => {
-        if (alive && data?.releases?.length) setRecord(data);
-      })
-      .catch(() => undefined);
+    setLoading(true);
+    setError(false);
+
+    const load = async () => {
+      const urls = isLocalHost() ? [LOCAL_PROXY, RECORD] : [RECORD];
+      for (const url of urls) {
+        try {
+          const data = await fetchJson(url);
+          if (data) {
+            if (alive) {
+              setRecord(data);
+              setLoading(false);
+            }
+            return;
+          }
+        } catch {
+          // Try next endpoint if available.
+        }
+      }
+      if (alive) {
+        setError(true);
+        setLoading(false);
+      }
+    };
+
+    void load();
     return () => {
       alive = false;
     };
-  }, []);
+  }, [attempt]);
 
-  return record;
+  return { record, loading, error, reload };
 }
