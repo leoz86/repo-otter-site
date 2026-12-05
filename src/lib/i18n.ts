@@ -17,7 +17,7 @@ export const PRIVACY_TITLES: Record<Lang, string> = {
 
 export const zh = {
   brandSub: "獭库",
-  navPreview: "界面实览",
+  navPreview: "交互演示",
   navXray: "核心能力",
   navCleanup: "安全清理",
   navPrivacy: "隐私说明",
@@ -32,7 +32,7 @@ export const zh = {
   heroSubtitlePrefix:
     "毫秒级离线扫描，看穿依赖与构建虚胖，通过安全白名单可逆移入废纸篓；支持依赖包反查、Worktree 精准识别、只读工程体检、Cmd+K 秒速跳转与 ",
   heroSubtitleSuffix: " 等超大模型权重雷达。",
-  heroDemoBtn: "查看实机界面",
+  heroDemoBtn: "交互体验桌面端界面",
   copyBtn: "复制",
   gatekeeperToggle: "macOS 首次打开提示「无法验证开发者」？点此查看一行命令解决",
   gatekeeperDesc:
@@ -99,7 +99,7 @@ export type MessageKey = keyof typeof zh;
 
 export const en: Record<MessageKey, string> = {
   brandSub: "Native Repo Manager",
-  navPreview: "Screenshots",
+  navPreview: "Live Demo",
   navXray: "Features",
   navCleanup: "Cleanup",
   navPrivacy: "Privacy",
@@ -115,7 +115,7 @@ export const en: Record<MessageKey, string> = {
   heroSubtitlePrefix:
     "Scan offline in milliseconds, move regeneratable dependencies safely to Trash, reverse-lookup packages, detect Git Worktrees, run read-only health checks, jump via Cmd+K, and spot forgotten ",
   heroSubtitleSuffix: " model weights.",
-  heroDemoBtn: "Explore Screenshots",
+  heroDemoBtn: "Try Interactive App UI",
   copyBtn: "Copy",
   gatekeeperToggle:
     'macOS says "Apple cannot check it for malicious software"? View 1-line fix',

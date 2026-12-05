@@ -9,7 +9,7 @@ import {
   detectOS,
   type OsKey,
 } from "../lib/downloads";
-import { AppShowcase } from "./AppShowcase";
+import { AppPreview } from "./AppPreview";
 
 const OS_KEYS: OsKey[] = ["mac-arm", "mac-intel", "win", "linux"];
 
@@ -183,8 +183,8 @@ export function Hero() {
           )}
         </div>
 
-        {/* 真实 0.2.0-beta 桌面端界面截图巡礼 */}
-        <AppShowcase />
+        {/* 0.2.0-beta 1:1 交互式桌面端模拟器 */}
+        <AppPreview />
       </div>
     </section>
   );
