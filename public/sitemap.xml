@@ -22,6 +22,60 @@
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://www.repootter.dev/clean-dev-cache</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.repootter.dev/clean-dev-cache" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.repootter.dev/en/clean-dev-cache" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.repootter.dev/clean-dev-cache" />
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.repootter.dev/en/clean-dev-cache</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.repootter.dev/clean-dev-cache" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.repootter.dev/en/clean-dev-cache" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.repootter.dev/clean-dev-cache" />
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.repootter.dev/disk-space-analyzer</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.repootter.dev/disk-space-analyzer" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.repootter.dev/en/disk-space-analyzer" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.repootter.dev/disk-space-analyzer" />
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.repootter.dev/en/disk-space-analyzer</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.repootter.dev/disk-space-analyzer" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.repootter.dev/en/disk-space-analyzer" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.repootter.dev/disk-space-analyzer" />
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.repootter.dev/vs/npkill-wiztree</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.repootter.dev/vs/npkill-wiztree" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.repootter.dev/en/vs/npkill-wiztree" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.repootter.dev/vs/npkill-wiztree" />
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.repootter.dev/en/vs/npkill-wiztree</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.repootter.dev/vs/npkill-wiztree" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.repootter.dev/en/vs/npkill-wiztree" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.repootter.dev/vs/npkill-wiztree" />
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://www.repootter.dev/releases</loc>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.repootter.dev/releases" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.repootter.dev/en/releases" />

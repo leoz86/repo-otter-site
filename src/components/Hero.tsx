@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Check, Copy, Download as DownloadIcon, ShieldCheck } from "lucide-react";
 import { useI18n } from "../i18n";
 import { useToast } from "../lib/toast";
@@ -18,7 +18,10 @@ export function Hero() {
   const { showToast, copyText } = useToast();
   const { version, manifest, md5ByFile } = useRelease();
 
-  const [selectedOS, setSelectedOS] = useState<OsKey>(() => detectOS());
+  const [selectedOS, setSelectedOS] = useState<OsKey>("mac-arm");
+  useEffect(() => {
+    setSelectedOS(detectOS());
+  }, []);
   const [gatekeeperOpen, setGatekeeperOpen] = useState(false);
   const [copiedMd5, setCopiedMd5] = useState(false);
 
@@ -60,6 +63,7 @@ export function Hero() {
         {/* 主标题 */}
         <h1 className="max-w-4xl mx-auto text-3xl sm:text-5xl lg:text-[56px] font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.14] mb-6">
           {t("heroTitleLine1")}
+          {lang === "en" ? " " : ""}
           <br className="hidden sm:inline" />
           <span className="text-indigo-600 dark:text-indigo-400">{t("heroTitleLine2")}</span>
         </h1>

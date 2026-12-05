@@ -1,7 +1,9 @@
+import { Link } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
 import { useI18n } from "../i18n";
 
 export function SpotlightCards() {
-  const { lang, t } = useI18n();
+  const { lang, lp, t } = useI18n();
   const isZh = lang === "zh";
 
   return (
@@ -206,6 +208,60 @@ export function SpotlightCards() {
               </div>
             </div>
           </div>
+        </div>
+
+        {/* 专题指南内链入口（面向开发缓存清理 / Treemap 空间分析 / 工具对比） */}
+        <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-4">
+          <Link
+            to={lp("/clean-dev-cache")}
+            className="group p-4 rounded-xl bg-slate-50 dark:bg-[#121216] border border-slate-200/90 dark:border-zinc-800 hover:border-indigo-400 dark:hover:border-indigo-500/60 transition-all flex items-center justify-between gap-3"
+          >
+            <div>
+              <div className="text-[10px] font-mono font-semibold text-emerald-600 dark:text-emerald-400 uppercase mb-0.5">
+                {isZh ? "清理指南" : "CLEANUP GUIDE"}
+              </div>
+              <div className="text-sm font-bold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+                {isZh
+                  ? "node_modules / Xcode / Gradle 缓存清理"
+                  : "Clean node_modules & Dev Caches"}
+              </div>
+            </div>
+            <ArrowRight size={15} className="text-slate-400 group-hover:text-indigo-500 shrink-0 transition-transform group-hover:translate-x-0.5" />
+          </Link>
+
+          <Link
+            to={lp("/disk-space-analyzer")}
+            className="group p-4 rounded-xl bg-slate-50 dark:bg-[#121216] border border-slate-200/90 dark:border-zinc-800 hover:border-indigo-400 dark:hover:border-indigo-500/60 transition-all flex items-center justify-between gap-3"
+          >
+            <div>
+              <div className="text-[10px] font-mono font-semibold text-indigo-600 dark:text-indigo-400 uppercase mb-0.5">
+                {isZh ? "空间透视" : "TREEMAP X-RAY"}
+              </div>
+              <div className="text-sm font-bold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+                {isZh
+                  ? "开发者 Treemap 分析与重复 Git 仓库"
+                  : "Treemap Analyzer & Duplicate Repos"}
+              </div>
+            </div>
+            <ArrowRight size={15} className="text-slate-400 group-hover:text-indigo-500 shrink-0 transition-transform group-hover:translate-x-0.5" />
+          </Link>
+
+          <Link
+            to={lp("/vs/npkill-wiztree")}
+            className="group p-4 rounded-xl bg-slate-50 dark:bg-[#121216] border border-slate-200/90 dark:border-zinc-800 hover:border-indigo-400 dark:hover:border-indigo-500/60 transition-all flex items-center justify-between gap-3"
+          >
+            <div>
+              <div className="text-[10px] font-mono font-semibold text-amber-600 dark:text-amber-400 uppercase mb-0.5">
+                {isZh ? "横向对比" : "COMPARISON"}
+              </div>
+              <div className="text-sm font-bold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+                {isZh
+                  ? "RepoOtter vs npkill / WizTree / DaisyDisk"
+                  : "RepoOtter vs npkill, WizTree & DaisyDisk"}
+              </div>
+            </div>
+            <ArrowRight size={15} className="text-slate-400 group-hover:text-indigo-500 shrink-0 transition-transform group-hover:translate-x-0.5" />
+          </Link>
         </div>
       </div>
     </section>

@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Check, Copy, Download as DownloadIcon, ExternalLink, ShieldCheck } from "lucide-react";
 import { useI18n } from "../i18n";
 import { useToast } from "../lib/toast";
@@ -13,28 +13,40 @@ import {
 
 const FAQS = [
   {
-    zhQ: "RepoOtter 的「安全清理」会误删我的源代码或修改 Git 仓库吗？",
-    zhA: "绝不会。Git 状态与索引全程通过 go-git 只读解析；绿灯清理使用与展示表隔离的独立安全白名单（排除 packages/build/bin/out/env 等多义目录），并叠加清单佐证与 Git 跟踪文件拦截，且一律经你二次确认后移入系统废纸篓，随时可还原。",
-    enQ: "Can RepoOtter accidentally delete source code or mutate Git repos?",
-    enA: "Never. Git inspection is strictly read-only via go-git. Cleanup uses a dedicated whitelist (excluding ambiguous names like packages/build/bin), verifies manifests and git-tracked files, requires explicit confirmation, and moves items only to the OS Trash.",
+    zhQ: "如何安全清理旧项目的 node_modules、target 或 .venv？会误删源码吗？",
+    zhA: "绝不会误删源码。RepoOtter 的绿灯清理使用与展示分类隔离的独立白名单（排除 packages/build/bin/out/env 等多义目录），必须同时通过工程清单佐证（如 package.json、Cargo.toml、pyproject.toml）以及纯 Go 只读 Git 跟踪文件拦截，且全部经你二次确认后移入系统废纸篓，随时可还原。",
+    enQ: "How can I safely clean old node_modules, Rust target, or Python .venv without deleting source code?",
+    enA: "RepoOtter uses a dedicated cleanup whitelist separate from display categories (excluding ambiguous folders like packages/build/bin/out/env), verifies matching project manifests and read-only git-tracked files, requires explicit confirmation, and moves folders only to the OS Trash so cleanup is always reversible.",
+  },
+  {
+    zhQ: "支持清理哪些系统开发缓存（Xcode DerivedData、Gradle、npm、Go、Homebrew）？",
+    zhA: "内置黄灯系统缓存审计，自动统计 Xcode DerivedData、npm、pnpm、yarn、bun、Go modcache、Gradle、Maven、Cargo、pip、uv、NuGet、Composer、CocoaPods 与 Homebrew 占用，提供一键复制官方 CLI 清理命令，其中 Xcode DerivedData 等纯临时构建缓存支持确认后直接移入废纸篓。",
+    enQ: "Which system developer caches (Xcode DerivedData, Gradle, npm, Go, Homebrew) can RepoOtter audit and clean?",
+    enA: "RepoOtter audits Xcode DerivedData, npm, pnpm, yarn, bun, Go modcache, Gradle, Maven, Cargo, pip, uv, NuGet, Composer, CocoaPods, and Homebrew caches with 1-click official CLI prune commands, plus direct reversible Trash support for ephemeral caches like Xcode DerivedData.",
+  },
+  {
+    zhQ: "如何找出磁盘上重复克隆的 Git 仓库？用了 git worktree 会被误判吗？",
+    zhA: "RepoOtter 在空间回收报告中会自动规范化 SSH 与 HTTPS 格式的 Git Remote 地址，将多处重复 clone 的同一仓库归组并按最近修改时间推荐保留项；同时通过解析关联 Worktree 自动标注徽标并在重复克隆统计中排除，绝不误报。",
+    enQ: "How does RepoOtter find duplicate Git clones, and will Git Worktrees be falsely flagged?",
+    enA: "RepoOtter normalizes SSH and HTTPS Git remotes to group duplicate clones across folders and highlights the most recently active copy to keep. Linked Git Worktrees are detected via commondir, clearly badged, and automatically excluded from duplicate clone warnings.",
+  },
+  {
+    zhQ: "RepoOtter 和 npkill、WizTree、DaisyDisk 有什么区别？",
+    zhA: "npkill 主打终端单目录清理 node_modules；WizTree（仅 Windows）和 DaisyDisk（仅 macOS）是通用全盘空间浏览器，不理解代码工程结构。RepoOtter 跨 macOS / Windows / Linux，内置多语言工程 Treemap 拆解、Git 跟踪安全护栏、整机开发缓存 CLI 命令、AI 模型权重雷达与 Cmd+K 快速启动器，且基于 GPL-3.0 免费开源。",
+    enQ: "How is RepoOtter different from npkill, WizTree, or DaisyDisk?",
+    enA: "npkill focuses on CLI node_modules deletion, while WizTree (Windows-only) and DaisyDisk (macOS-only) are generic disk browsers without code semantics. RepoOtter works across macOS, Windows, and Linux with polyglot project Treemaps, Git-tracked safety guards, global dev cache commands, AI weight detection, and a Cmd+K launcher—free and GPL-3.0 open-source.",
   },
   {
     zhQ: "RepoOtter 会在什么情况下联网？会上传我的代码或路径吗？",
-    zhA: "核心扫描、空间分析、依赖反查与清理 100% 离线运行。应用没有任何遥测或账号系统，仅在主动检查/自动更新以及（若启用的）安全漏洞查询时发起公开只读请求，绝不上传源码、路径或 .env 文件。",
-    enQ: "When does RepoOtter connect to the internet?",
-    enA: "All core features run 100% offline with zero telemetry. Outbound network calls only occur for user-triggered update checks/downloads and (when enabled) public vulnerability lookups—never uploading code, paths, or .env files.",
+    zhA: "核心扫描、Treemap 空间分析、依赖反查与清理 100% 离线运行。桌面端没有任何遥测或账号系统，仅在你主动点击检查/安装更新或按需查询公开安全漏洞通告时发起只读请求，绝不上传源码、本地路径或 .env 文件。",
+    enQ: "When does RepoOtter connect to the internet? Does it upload my code or paths?",
+    enA: "All core scanning, Treemap analysis, dependency lookup, and cleanup run 100% offline with zero telemetry or accounts. Outbound read-only requests occur only for user-triggered updates or public vulnerability lookups—never uploading source code, local paths, or .env files.",
   },
   {
     zhQ: "下载后如何使用 MD5 验证安装包完整性？",
     zhA: "在 macOS 终端运行 md5 <安装包路径>，Linux 运行 md5sum <安装包路径>，Windows 运行 certutil -hashfile <安装包路径> MD5，将输出的 32 位哈希值与本页显示的 MD5 校验值比对一致即可。",
     enQ: "How do I verify my download with MD5?",
-    enA: "Run `md5 <file>` on macOS, `md5sum <file>` on Linux, or `certutil -hashfile <file> MD5` on Windows and verify it matches the 32-character MD5 shown on the download card.",
-  },
-  {
-    zhQ: "用了很多 git worktree，会被误判成重复克隆吗？",
-    zhA: "不会。RepoOtter 自动识别关联 Git Worktree 及其主仓库路径，在项目列表中标注 Worktree 徽标，并在重复克隆统计中自动排除。",
-    enQ: "Will Git Worktrees be falsely flagged as duplicate clones?",
-    enA: "No. RepoOtter detects linked Git worktrees via commondir, badges them clearly in the list, and excludes them from duplicate clone warnings.",
+    enA: "Run md5 <file> on macOS, md5sum <file> on Linux, or certutil -hashfile <file> MD5 on Windows and verify it matches the 32-character MD5 shown on the download card.",
   },
 ];
 
@@ -50,7 +62,10 @@ export function DownloadSection() {
   const { showToast, copyText } = useToast();
   const { version, manifest, md5ByFile } = useRelease();
 
-  const [currentTab, setCurrentTab] = useState<PlatformTab>(initialPlatformTab);
+  const [currentTab, setCurrentTab] = useState<PlatformTab>("mac");
+  useEffect(() => {
+    setCurrentTab(initialPlatformTab());
+  }, []);
   const [openFaq, setOpenFaq] = useState<number>(0);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
 

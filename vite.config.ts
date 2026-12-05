@@ -3,6 +3,7 @@ import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 
 const ORIGIN = "https://www.repootter.dev";
+const VERSION = "0.2.3-beta";
 
 interface StaticRouteSpec {
   /** Output file path relative to dist/ (e.g. "en.html" serves /en with HTTP 200 on Cloudflare Assets). */
@@ -15,92 +16,150 @@ interface StaticRouteSpec {
   canonical: string;
   zhUrl: string;
   enUrl: string;
-  noscriptHtml: string;
-  englishJsonLd?: boolean;
+  jsonLd: string;
 }
 
-const EN_JSON_LD = `{
-        "@context": "https://schema.org",
-        "@graph": [
+function breadcrumbJsonLd(homeUrl: string, homeName: string, pageUrl: string, pageName: string, description: string, lang: string): string {
+  return JSON.stringify(
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": `${pageUrl}#webpage`,
+          url: pageUrl,
+          name: pageName,
+          description,
+          inLanguage: lang,
+          isPartOf: { "@id": `${ORIGIN}/#website` },
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": `${pageUrl}#breadcrumb`,
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: homeName, item: homeUrl },
+            { "@type": "ListItem", position: 2, name: pageName, item: pageUrl },
+          ],
+        },
+        {
+          "@type": "SoftwareApplication",
+          "@id": `${ORIGIN}/#software`,
+          name: "RepoOtter",
+          applicationCategory: "DeveloperApplication",
+          operatingSystem: "macOS, Windows, Linux",
+          softwareVersion: VERSION,
+          url: homeUrl,
+          downloadUrl: `${homeUrl}#download`,
+          license: "https://www.gnu.org/licenses/gpl-3.0.html",
+          isAccessibleForFree: true,
+          offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+        },
+      ],
+    },
+    null,
+    2,
+  );
+}
+
+const EN_HOME_JSON_LD = JSON.stringify(
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": `${ORIGIN}/en#website`,
+        url: `${ORIGIN}/en`,
+        name: "RepoOtter",
+        alternateName: ["RepoOtter", "獭库"],
+        description:
+          "Open-source, 100% offline developer disk space analyzer and cleaner for Git repos, node_modules, Xcode DerivedData, and dev caches.",
+        inLanguage: ["en-US", "zh-CN"],
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": `${ORIGIN}/en#software`,
+        name: "RepoOtter",
+        alternateName: ["獭库"],
+        applicationCategory: "DeveloperApplication",
+        operatingSystem: "macOS, Windows, Linux",
+        softwareVersion: VERSION,
+        url: `${ORIGIN}/en`,
+        downloadUrl: `${ORIGIN}/en#download`,
+        image: `${ORIGIN}/images/og-cover.png`,
+        screenshot: `${ORIGIN}/images/app-space-root-v5.webp`,
+        license: "https://www.gnu.org/licenses/gpl-3.0.html",
+        isAccessibleForFree: true,
+        sameAs: ["https://github.com/leoz86/repo-otter"],
+        offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+        featureList: [
+          "Millisecond offline scanning for local Git repositories and multi-language project manifests",
+          "Safe reversible Trash cleanup for regeneratable dependencies and build outputs (node_modules, target, .venv, Pods, .gradle)",
+          "Global developer cache audit (Xcode DerivedData, npm, pnpm, Go, Gradle, Homebrew) with 1-click official CLI prune commands",
+          "Interactive Treemap disk space analyzer and local AI model weight radar (.gguf, .safetensors)",
+          "Duplicate Git clone finder with Git Worktree recognition, dependency reverse lookup (dep:), and read-only health checks",
+          "Cmd/Ctrl + K global Command Palette and IDE/terminal launcher",
+          "JSON config backup, Markdown/CSV inventory export, and batch git clone migration scripts",
+        ],
+      },
+      {
+        "@type": "FAQPage",
+        "@id": `${ORIGIN}/en#faq`,
+        mainEntity: [
           {
-            "@type": "WebSite",
-            "@id": "https://www.repootter.dev/en#website",
-            "url": "https://www.repootter.dev/en",
-            "name": "RepoOtter",
-            "alternateName": ["RepoOtter", "獭库"],
-            "description": "Scattered local Git repositories, indexed and safely slimmed down. 100% offline, GPL-3.0 open-source desktop app.",
-            "inLanguage": ["en-US", "zh-CN"]
-          },
-          {
-            "@type": "SoftwareApplication",
-            "@id": "https://www.repootter.dev/en#software",
-            "name": "RepoOtter",
-            "alternateName": ["獭库"],
-            "applicationCategory": "DeveloperApplication",
-            "operatingSystem": "macOS, Windows, Linux",
-            "softwareVersion": "0.2.2-beta",
-            "url": "https://www.repootter.dev/en",
-            "downloadUrl": "https://www.repootter.dev/en#download",
-            "image": "https://www.repootter.dev/images/og-cover.png",
-            "screenshot": "https://www.repootter.dev/images/app-list-v5.webp",
-            "license": "https://www.gnu.org/licenses/gpl-3.0.html",
-            "isAccessibleForFree": true,
-            "sameAs": ["https://github.com/leoz86/repo-otter"],
-            "offers": {
-              "@type": "Offer",
-              "price": "0",
-              "priceCurrency": "USD"
+            "@type": "Question",
+            name: "How can I safely clean old node_modules, Rust target, or Python .venv without deleting source code?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "RepoOtter uses a dedicated cleanup whitelist separate from display categories (excluding ambiguous folders like packages/build/bin/out/env), verifies matching project manifests and read-only git-tracked files, requires explicit confirmation, and moves folders only to the OS Trash so cleanup is always reversible.",
             },
-            "featureList": [
-              "Millisecond offline scanning for local Git repositories and multi-language project manifests",
-              "Safe reversible Trash cleanup for regeneratable dependencies and build outputs (node_modules, target, .venv, Pods)",
-              "System cache aggregation with 1-click official CLI prune commands",
-              "Interactive Treemap disk visualization and local AI model weight radar (.gguf, .safetensors)",
-              "Direct dependency reverse lookup (dep:), Git Worktree recognition, and read-only engineering health checks",
-              "Cmd/Ctrl + K global Command Palette and IDE/terminal launcher",
-              "JSON config backup, Markdown/CSV inventory export, and batch git clone migration scripts"
-            ]
           },
           {
-            "@type": "FAQPage",
-            "@id": "https://www.repootter.dev/en#faq",
-            "mainEntity": [
-              {
-                "@type": "Question",
-                "name": "Can RepoOtter accidentally delete source code or mutate Git repos?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Never. Git inspection is strictly read-only via go-git. Cleanup uses a dedicated whitelist (excluding ambiguous names like packages/build/bin), verifies manifests and git-tracked files, requires explicit confirmation, and moves items only to the OS Trash."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "When does RepoOtter connect to the internet?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "All core features run 100% offline with zero telemetry. Outbound network calls only occur for user-triggered update checks/downloads and (when enabled) public vulnerability lookups—never uploading code, paths, or .env files."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "How do I verify my download with MD5?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Run md5 <file> on macOS, md5sum <file> on Linux, or certutil -hashfile <file> MD5 on Windows and verify it matches the 32-character MD5 shown on the download card."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Will Git Worktrees be falsely flagged as duplicate clones?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "No. RepoOtter detects linked Git worktrees via commondir, badges them clearly in the list, and excludes them from duplicate clone warnings."
-                }
-              }
-            ]
-          }
-        ]
-      }`;
+            "@type": "Question",
+            name: "Which system developer caches (Xcode DerivedData, Gradle, npm, Go, Homebrew) can RepoOtter audit and clean?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "RepoOtter audits Xcode DerivedData, npm, pnpm, yarn, bun, Go modcache, Gradle, Maven, Cargo, pip, uv, NuGet, Composer, CocoaPods, and Homebrew caches with 1-click official CLI prune commands, plus direct reversible Trash support for ephemeral caches like Xcode DerivedData.",
+            },
+          },
+          {
+            "@type": "Question",
+            name: "How does RepoOtter find duplicate Git clones, and will Git Worktrees be falsely flagged?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "RepoOtter normalizes SSH and HTTPS Git remotes to group duplicate clones across folders and highlights the most recently active copy to keep. Linked Git Worktrees are detected via commondir, clearly badged, and automatically excluded from duplicate clone warnings.",
+            },
+          },
+          {
+            "@type": "Question",
+            name: "How is RepoOtter different from npkill, WizTree, or DaisyDisk?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "npkill focuses on CLI node_modules deletion, while WizTree (Windows-only) and DaisyDisk (macOS-only) are generic disk browsers without code semantics. RepoOtter works across macOS, Windows, and Linux with polyglot project Treemaps, Git-tracked safety guards, global dev cache commands, AI weight detection, and a Cmd+K launcher—free and GPL-3.0 open-source.",
+            },
+          },
+          {
+            "@type": "Question",
+            name: "When does RepoOtter connect to the internet? Does it upload my code or paths?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "All core scanning, Treemap analysis, dependency lookup, and cleanup run 100% offline with zero telemetry or accounts. Outbound read-only requests occur only for user-triggered updates or public vulnerability lookups—never uploading source code, local paths, or .env files.",
+            },
+          },
+          {
+            "@type": "Question",
+            name: "How do I verify my download with MD5?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "Run md5 <file> on macOS, md5sum <file> on Linux, or certutil -hashfile <file> MD5 on Windows and verify it matches the 32-character MD5 shown on the download card.",
+            },
+          },
+        ],
+      },
+    ],
+  },
+  null,
+  2,
+);
 
 const STATIC_ROUTES: StaticRouteSpec[] = [
   {
@@ -108,25 +167,133 @@ const STATIC_ROUTES: StaticRouteSpec[] = [
     lang: "en",
     ogLocale: "en_US",
     ogLocaleAlt: "zh_CN",
-    title: "RepoOtter · Scattered local Git repositories, indexed & safely slimmed down",
+    title: "RepoOtter - Developer Disk Space Analyzer & Cleaner for Git Repos, node_modules & Dev Caches",
     description:
-      "RepoOtter is an open-source (GPL-3.0), 100% offline local Git repository manager & disk optimizer for macOS, Windows, and Linux. Safe reversible Trash cleanup, system cache prune commands, dependency reverse lookup, Git Worktree detection, and Cmd+K launcher.",
+      "RepoOtter is an open-source (GPL-3.0), 100% offline developer disk space analyzer & cleaner for macOS, Windows, and Linux. Clean node_modules, target, .venv, and Xcode DerivedData safely to Trash, audit npm/Go/Gradle caches, visualize space with Treemaps, and find duplicate Git repos & AI model weights.",
     canonical: `${ORIGIN}/en`,
     zhUrl: `${ORIGIN}/`,
     enUrl: `${ORIGIN}/en`,
-    englishJsonLd: true,
-    noscriptHtml: `<main style="max-width:860px;margin:48px auto;padding:0 24px;font-family:sans-serif;line-height:1.7;">
-        <h1>RepoOtter · Scattered local Git repositories, indexed &amp; safely slimmed down</h1>
-        <p>RepoOtter is a lightweight, native, 100% offline-core, GPL-3.0 open-source desktop manager for local Git repositories and disk space on macOS (Apple Silicon / Intel), Windows (x64 / ARM64), and Linux (x64 / ARM64).</p>
-        <h2>Core Capabilities</h2>
-        <ul>
-          <li>Millisecond offline scanning for Git repos, tech stacks, languages, and AI model weights (strictly read-only Git).</li>
-          <li>Green-light reversible Trash cleanup for regeneratable dependencies &amp; build folders (node_modules, target, .next, .venv, Pods, .gradle).</li>
-          <li>Yellow-light machine cache aggregation with 1-click official CLI prune commands and linked Git Worktree recognition.</li>
-          <li>Cmd/Ctrl + K Command Palette, dependency reverse lookup (dep:), read-only engineering health checks, JSON backups &amp; git clone migration scripts.</li>
-        </ul>
-        <p><a href="https://www.repootter.dev/en/releases">Releases</a> · <a href="https://www.repootter.dev/en/privacy">Privacy &amp; Network Policy</a> · <a href="https://www.repootter.dev/">简体中文</a> · <a href="https://github.com/leoz86/repo-otter">GitHub</a></p>
-      </main>`,
+    jsonLd: EN_HOME_JSON_LD,
+  },
+  {
+    file: "clean-dev-cache.html",
+    lang: "zh-CN",
+    ogLocale: "zh_CN",
+    ogLocaleAlt: "en_US",
+    title: "安全清理 node_modules、Xcode DerivedData 与开发缓存指南 · RepoOtter (獭库)",
+    description:
+      "面向开发者的安全清理指南：使用清单佐证与 Git 跟踪文件拦截，可逆移入废纸篓清理旧项目 node_modules、Rust target、Python .venv、Pods，并一键复制 npm、pnpm、Go、Gradle、Homebrew 与 Xcode DerivedData 官方清理命令。",
+    canonical: `${ORIGIN}/clean-dev-cache`,
+    zhUrl: `${ORIGIN}/clean-dev-cache`,
+    enUrl: `${ORIGIN}/en/clean-dev-cache`,
+    jsonLd: breadcrumbJsonLd(
+      `${ORIGIN}/`,
+      "RepoOtter (獭库)",
+      `${ORIGIN}/clean-dev-cache`,
+      "安全清理 node_modules、Xcode DerivedData 与开发缓存指南",
+      "面向开发者的 node_modules、target、.venv、Xcode DerivedData、Gradle/npm/Go 缓存安全清理指南与工具。",
+      "zh-CN",
+    ),
+  },
+  {
+    file: "en/clean-dev-cache.html",
+    lang: "en",
+    ogLocale: "en_US",
+    ogLocaleAlt: "zh_CN",
+    title: "Clean node_modules, Xcode DerivedData & Dev Caches Safely · RepoOtter",
+    description:
+      "Safely reclaim tens of gigabytes from idle node_modules, Rust target/, Python .venv, Pods, and global npm, pnpm, Go, Gradle, Homebrew, and Xcode DerivedData caches with manifest & git-tracked safety checks.",
+    canonical: `${ORIGIN}/en/clean-dev-cache`,
+    zhUrl: `${ORIGIN}/clean-dev-cache`,
+    enUrl: `${ORIGIN}/en/clean-dev-cache`,
+    jsonLd: breadcrumbJsonLd(
+      `${ORIGIN}/en`,
+      "RepoOtter",
+      `${ORIGIN}/en/clean-dev-cache`,
+      "Clean node_modules, Xcode DerivedData & Dev Caches Safely",
+      "Safely clean node_modules, Rust target, Python .venv, Xcode DerivedData, Gradle, npm, and Go caches.",
+      "en-US",
+    ),
+  },
+  {
+    file: "disk-space-analyzer.html",
+    lang: "zh-CN",
+    ogLocale: "zh_CN",
+    ogLocaleAlt: "en_US",
+    title: "开发者 Treemap 磁盘空间分析与重复 Git 仓库排查 · RepoOtter (獭库)",
+    description:
+      "专为开发者设计的交互式 Treemap 磁盘空间分析工具：按源码、依赖、构建产物、.git、IDE 缓存与 AI 模型权重 (.gguf / .safetensors) 六维拆解空间，找出重复克隆的 Git 仓库并智能排除 Git Worktree。",
+    canonical: `${ORIGIN}/disk-space-analyzer`,
+    zhUrl: `${ORIGIN}/disk-space-analyzer`,
+    enUrl: `${ORIGIN}/en/disk-space-analyzer`,
+    jsonLd: breadcrumbJsonLd(
+      `${ORIGIN}/`,
+      "RepoOtter (獭库)",
+      `${ORIGIN}/disk-space-analyzer`,
+      "开发者 Treemap 磁盘空间分析与重复 Git 仓库排查",
+      "按源码、依赖、构建产物、.git 与 AI 模型权重六维透视磁盘占用的 Treemap 空间分析工具。",
+      "zh-CN",
+    ),
+  },
+  {
+    file: "en/disk-space-analyzer.html",
+    lang: "en",
+    ogLocale: "en_US",
+    ogLocaleAlt: "zh_CN",
+    title: "Developer Disk Space Analyzer (Treemap) & Duplicate Git Repo Finder · RepoOtter",
+    description:
+      "Interactive Treemap disk space analyzer built for developers: separate source code, dependencies, build outputs, .git history, IDE caches, and local AI model weights (.gguf/.safetensors), plus duplicate Git repo detection with Worktree support.",
+    canonical: `${ORIGIN}/en/disk-space-analyzer`,
+    zhUrl: `${ORIGIN}/disk-space-analyzer`,
+    enUrl: `${ORIGIN}/en/disk-space-analyzer`,
+    jsonLd: breadcrumbJsonLd(
+      `${ORIGIN}/en`,
+      "RepoOtter",
+      `${ORIGIN}/en/disk-space-analyzer`,
+      "Developer Disk Space Analyzer (Treemap) & Duplicate Git Repo Finder",
+      "Interactive Treemap disk space analyzer built for developers to inspect source, dependencies, builds, AI weights, and duplicate Git clones.",
+      "en-US",
+    ),
+  },
+  {
+    file: "vs/npkill-wiztree.html",
+    lang: "zh-CN",
+    ogLocale: "zh_CN",
+    ogLocaleAlt: "en_US",
+    title: "RepoOtter vs npkill、WizTree 与 DaisyDisk：开发者磁盘清理工具对比",
+    description:
+      "客观对比 RepoOtter 与 npkill、WizTree、DaisyDisk 在跨平台、多语言依赖清理、安全废纸篓+Git 护栏、系统开发缓存、Treemap 工程分析与重复仓库识别上的核心差异，帮开发者选对工具。",
+    canonical: `${ORIGIN}/vs/npkill-wiztree`,
+    zhUrl: `${ORIGIN}/vs/npkill-wiztree`,
+    enUrl: `${ORIGIN}/en/vs/npkill-wiztree`,
+    jsonLd: breadcrumbJsonLd(
+      `${ORIGIN}/`,
+      "RepoOtter (獭库)",
+      `${ORIGIN}/vs/npkill-wiztree`,
+      "RepoOtter vs npkill、WizTree 与 DaisyDisk 对比",
+      "RepoOtter 与 npkill、WizTree、DaisyDisk 的开发者磁盘分析与清理能力对比。",
+      "zh-CN",
+    ),
+  },
+  {
+    file: "en/vs/npkill-wiztree.html",
+    lang: "en",
+    ogLocale: "en_US",
+    ogLocaleAlt: "zh_CN",
+    title: "RepoOtter vs npkill, WizTree & DaisyDisk: Developer Disk Cleaner Comparison",
+    description:
+      "Compare RepoOtter vs npkill, WizTree, and DaisyDisk across macOS/Windows/Linux support, multi-language dev cleanup, Git-tracked safety guards, global dev caches, Treemap analysis, and duplicate Git repo detection.",
+    canonical: `${ORIGIN}/en/vs/npkill-wiztree`,
+    zhUrl: `${ORIGIN}/vs/npkill-wiztree`,
+    enUrl: `${ORIGIN}/en/vs/npkill-wiztree`,
+    jsonLd: breadcrumbJsonLd(
+      `${ORIGIN}/en`,
+      "RepoOtter",
+      `${ORIGIN}/en/vs/npkill-wiztree`,
+      "RepoOtter vs npkill, WizTree & DaisyDisk",
+      "Feature-by-feature comparison of RepoOtter, npkill, WizTree, and DaisyDisk for developers.",
+      "en-US",
+    ),
   },
   {
     file: "releases.html",
@@ -139,11 +306,14 @@ const STATIC_ROUTES: StaticRouteSpec[] = [
     canonical: `${ORIGIN}/releases`,
     zhUrl: `${ORIGIN}/releases`,
     enUrl: `${ORIGIN}/en/releases`,
-    noscriptHtml: `<main style="max-width:860px;margin:48px auto;padding:0 24px;font-family:sans-serif;line-height:1.7;">
-        <h1>版本记录 · 獭库 RepoOtter</h1>
-        <p>查看獭库 RepoOtter 各版本完整更新日志与全平台安装包下载。</p>
-        <p><a href="https://www.repootter.dev/">返回首页</a> · <a href="https://www.repootter.dev/en/releases">English Releases</a> · <a href="https://github.com/leoz86/repo-otter/releases">GitHub Releases</a></p>
-      </main>`,
+    jsonLd: breadcrumbJsonLd(
+      `${ORIGIN}/`,
+      "RepoOtter (獭库)",
+      `${ORIGIN}/releases`,
+      "版本记录",
+      "查看獭库 RepoOtter 各版本完整更新日志与全平台安装包下载。",
+      "zh-CN",
+    ),
   },
   {
     file: "en/releases.html",
@@ -156,12 +326,14 @@ const STATIC_ROUTES: StaticRouteSpec[] = [
     canonical: `${ORIGIN}/en/releases`,
     zhUrl: `${ORIGIN}/releases`,
     enUrl: `${ORIGIN}/en/releases`,
-    englishJsonLd: true,
-    noscriptHtml: `<main style="max-width:860px;margin:48px auto;padding:0 24px;font-family:sans-serif;line-height:1.7;">
-        <h1>Releases · RepoOtter</h1>
-        <p>Browse full RepoOtter release notes, version history, and multi-platform installers.</p>
-        <p><a href="https://www.repootter.dev/en">Back to Home</a> · <a href="https://www.repootter.dev/releases">中文版本记录</a> · <a href="https://github.com/leoz86/repo-otter/releases">GitHub Releases</a></p>
-      </main>`,
+    jsonLd: breadcrumbJsonLd(
+      `${ORIGIN}/en`,
+      "RepoOtter",
+      `${ORIGIN}/en/releases`,
+      "Releases",
+      "Browse full RepoOtter release notes, version history, and multi-platform installers.",
+      "en-US",
+    ),
   },
   {
     file: "privacy.html",
@@ -174,11 +346,14 @@ const STATIC_ROUTES: StaticRouteSpec[] = [
     canonical: `${ORIGIN}/privacy`,
     zhUrl: `${ORIGIN}/privacy`,
     enUrl: `${ORIGIN}/en/privacy`,
-    noscriptHtml: `<main style="max-width:860px;margin:48px auto;padding:0 24px;font-family:sans-serif;line-height:1.7;">
-        <h1>隐私与联网使用说明 · 獭库 RepoOtter</h1>
-        <p>桌面端 100% 本地扫描、严格只读 Git 解析、零账号零遥测，源码与路径永不上传。</p>
-        <p><a href="https://www.repootter.dev/">返回首页</a> · <a href="https://www.repootter.dev/en/privacy">English Privacy Policy</a></p>
-      </main>`,
+    jsonLd: breadcrumbJsonLd(
+      `${ORIGIN}/`,
+      "RepoOtter (獭库)",
+      `${ORIGIN}/privacy`,
+      "隐私与联网说明",
+      "桌面端 100% 本地扫描、严格只读 Git 解析、零账号零遥测，源码与路径永不上传。",
+      "zh-CN",
+    ),
   },
   {
     file: "en/privacy.html",
@@ -191,12 +366,14 @@ const STATIC_ROUTES: StaticRouteSpec[] = [
     canonical: `${ORIGIN}/en/privacy`,
     zhUrl: `${ORIGIN}/privacy`,
     enUrl: `${ORIGIN}/en/privacy`,
-    englishJsonLd: true,
-    noscriptHtml: `<main style="max-width:860px;margin:48px auto;padding:0 24px;font-family:sans-serif;line-height:1.7;">
-        <h1>Privacy &amp; Network Usage Policy · RepoOtter</h1>
-        <p>100% local scanning, strictly read-only Git inspection, zero accounts, zero desktop telemetry, and full source transparency under GPL-3.0.</p>
-        <p><a href="https://www.repootter.dev/en">Back to Home</a> · <a href="https://www.repootter.dev/privacy">简体中文隐私说明</a></p>
-      </main>`,
+    jsonLd: breadcrumbJsonLd(
+      `${ORIGIN}/en`,
+      "RepoOtter",
+      `${ORIGIN}/en/privacy`,
+      "Privacy & Network Usage Policy",
+      "100% local scanning, strictly read-only Git inspection, zero accounts, zero desktop telemetry.",
+      "en-US",
+    ),
   },
 ];
 
@@ -266,15 +443,9 @@ function seoStaticRoutesPlugin(): Plugin {
           /<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/>/,
           `<meta name="twitter:description" content="${escapeAttr(route.description)}" />`,
         );
-        if (route.englishJsonLd) {
-          html = html.replace(
-            /<script type="application\/ld\+json">[\s\S]*?<\/script>/,
-            `<script type="application/ld+json">\n      ${EN_JSON_LD}\n    </script>`,
-          );
-        }
         html = html.replace(
-          /<noscript>[\s\S]*?<\/noscript>/,
-          `<noscript>\n      ${route.noscriptHtml}\n    </noscript>`,
+          /<script type="application\/ld\+json">[\s\S]*?<\/script>/,
+          `<script type="application/ld+json">\n${route.jsonLd}\n    </script>`,
         );
 
         this.emitFile({
@@ -307,9 +478,6 @@ const staticProxy = {
 
 export default defineConfig({
   plugins: [react(), tailwindcss(), seoStaticRoutesPlugin()],
-  // The site is served from the root of its domain, and the pages have
-  // paths of their own (/releases, /privacy, /en, /en/releases, /en/privacy),
-  // so the assets are named absolutely.
   base: "/",
   server: {
     proxy: staticProxy,

@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { useI18n } from "../i18n";
+import { saveLangPref, useI18n } from "../i18n";
 import { useTheme } from "../lib/theme";
 import { useRelease } from "../lib/release";
 
@@ -84,6 +84,7 @@ export function Nav() {
           <Link
             to={switchPath}
             hrefLang={lang === "zh" ? "en" : "zh-CN"}
+            onClick={() => saveLangPref(lang === "zh" ? "en" : "zh")}
             className="px-2.5 py-1.5 rounded-lg text-xs font-mono font-medium bg-slate-100 hover:bg-slate-200/80 text-slate-700 border border-slate-200 dark:bg-zinc-900 dark:hover:bg-zinc-800 dark:text-zinc-300 dark:border-zinc-800 transition-colors"
             title={lang === "zh" ? "Switch to English" : "切换到简体中文"}
           >

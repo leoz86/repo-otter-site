@@ -1,22 +1,23 @@
 # RepoOtter (獭库)
 
-> Local-first, open-source (GPL-3.0) desktop manager for scattered local Git repositories and developer disk space. Built with Go (mygo) + React for macOS, Windows, and Linux.
+> Open-source (GPL-3.0), 100% offline developer disk space analyzer & cleaner for Git repositories, node_modules, Xcode DerivedData, Gradle/npm/Go caches, and local AI model weights. Native Go (mygo) + React desktop app for macOS, Windows, and Linux.
 
 ## Key Capabilities
-- **Millisecond Offline Scanning**: Concurrently indexes local directories containing `.git` or project manifests (`package.json`, `go.mod`, `Cargo.toml`, `pyproject.toml`, `pom.xml`, `pubspec.yaml`, etc.).
 - **Safe Reversible Cleanup (Green-Light)**: Dedicated whitelist for regeneratable dependency/build directories (`node_modules`, `target`, `.next`, `.venv`, `Pods`, `.gradle`, etc.) with manifest corroboration and read-only git-tracked checks; moves only to OS Trash.
-- **System Cache Cleanup (Yellow-Light)**: Aggregates machine-wide caches (`~/.npm`, `~/go/pkg/mod`, `~/.pnpm-store`, Homebrew, Xcode DerivedData, etc.) with 1-click official CLI prune commands.
-- **Engineering X-Ray (Read-Only)**: Interactive Treemap disk visualization, AI model weight detection (`.gguf`, `.safetensors`, `.pt`, `.onnx`), direct dependency reverse lookup (`dep:<pkg>`), Git Worktree recognition, project-level Git email & `.env` health checks.
-- **Fast Launch & Command Palette**: `Cmd/Ctrl + K` global launcher, auto-detects IDEs (VS Code, Cursor, Windsurf, Trae, Zed, JetBrains) and terminals (Ghostty, iTerm2, Warp, Kitty, Alacritty, WezTerm, etc.), plus custom opener templates.
-- **Backup & Migration**: Export/import JSON configs, Markdown/CSV project inventories, and executable `git clone` migration scripts.
+- **System Dev Cache Cleanup (Yellow-Light)**: Audits global caches (`Xcode DerivedData`, `~/.npm`, `~/go/pkg/mod`, `~/.pnpm-store`, `~/.gradle/caches`, Homebrew, Cargo, pip/uv) with 1-click official CLI prune commands.
+- **Developer Disk Space Analyzer (Treemap)**: Breaks down disk usage across 6 engineering categories (source, dependencies, build artifacts, `.git`, IDE/caches, and local AI model weights `.gguf` / `.safetensors`).
+- **Duplicate Git Repo Finder & Worktree Awareness**: Finds duplicate Git clones via normalized remotes while automatically excluding linked Git Worktrees.
+- **Fast Launch & Engineering X-Ray**: `Cmd/Ctrl + K` Command Palette, direct dependency reverse lookup (`dep:<pkg>`), auto-detected IDEs & terminals, JSON config backup, and batch `git clone` migration scripts.
 
 ## Privacy & Open Source
-- 100% offline core, zero accounts, zero telemetry in the desktop app, strictly read-only Git inspection via `go-git`.
+- 100% offline core, zero accounts, zero telemetry in the desktop app, strictly read-only Git inspection.
 - License: GNU GPL v3.
 
-## Links
-- Website (ZH): https://www.repootter.dev/
-- Website (EN): https://www.repootter.dev/en
+## Pages
+- Home (ZH / EN): https://www.repootter.dev/ | https://www.repootter.dev/en
+- Clean Dev Caches Guide (ZH / EN): https://www.repootter.dev/clean-dev-cache | https://www.repootter.dev/en/clean-dev-cache
+- Developer Disk Space Analyzer (ZH / EN): https://www.repootter.dev/disk-space-analyzer | https://www.repootter.dev/en/disk-space-analyzer
+- RepoOtter vs npkill, WizTree & DaisyDisk (ZH / EN): https://www.repootter.dev/vs/npkill-wiztree | https://www.repootter.dev/en/vs/npkill-wiztree
 - Releases (ZH / EN): https://www.repootter.dev/releases | https://www.repootter.dev/en/releases
 - Privacy & Network Policy (ZH / EN): https://www.repootter.dev/privacy | https://www.repootter.dev/en/privacy
 - Source Code: https://github.com/leoz86/repo-otter

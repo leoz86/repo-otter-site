@@ -1,8 +1,23 @@
 export type Lang = "zh" | "en";
 
 export const TITLES: Record<Lang, string> = {
-  zh: "獭库 RepoOtter · 散落本机的代码仓库，一处找齐、安全瘦身",
-  en: "RepoOtter · Scattered local Git repositories, indexed & safely slimmed down",
+  zh: "RepoOtter (獭库) - 开发者磁盘空间分析与清理工具 | 清理 node_modules、开发缓存与重复 Git 仓库",
+  en: "RepoOtter - Developer Disk Space Analyzer & Cleaner for Git Repos, node_modules & Dev Caches",
+};
+
+export const CLEAN_CACHE_TITLES: Record<Lang, string> = {
+  zh: "安全清理 node_modules、Xcode DerivedData 与开发缓存指南 · RepoOtter (獭库)",
+  en: "Clean node_modules, Xcode DerivedData & Dev Caches Safely · RepoOtter",
+};
+
+export const DISK_ANALYZER_TITLES: Record<Lang, string> = {
+  zh: "开发者 Treemap 磁盘空间分析与重复 Git 仓库排查 · RepoOtter (獭库)",
+  en: "Developer Disk Space Analyzer (Treemap) & Duplicate Git Repo Finder · RepoOtter",
+};
+
+export const VS_TITLES: Record<Lang, string> = {
+  zh: "RepoOtter vs npkill、WizTree 与 DaisyDisk：开发者磁盘清理工具对比",
+  en: "RepoOtter vs npkill, WizTree & DaisyDisk: Developer Disk Cleaner Comparison",
 };
 
 export const RELEASE_TITLES: Record<Lang, string> = {
@@ -16,8 +31,23 @@ export const PRIVACY_TITLES: Record<Lang, string> = {
 };
 
 export const DESCRIPTIONS: Record<Lang, string> = {
-  zh: "獭库 RepoOtter 是一款 100% 离线开源的本地代码仓库管理与空间清理工具，支持毫秒级扫描、绿灯废纸篓安全清理 node_modules / target / .venv、系统缓存官方清理命令、依赖反查、Git Worktree 识别与 Cmd+K 命令面板。",
-  en: "RepoOtter is an open-source (GPL-3.0), 100% offline local Git repository manager & disk optimizer for macOS, Windows, and Linux. Safe reversible Trash cleanup, system cache prune commands, dependency reverse lookup, Git Worktree detection, and Cmd+K launcher.",
+  zh: "RepoOtter (獭库) 是一款 100% 离线开源的开发者磁盘空间分析与清理工具。毫秒级扫描本地 Git 仓库，交互式 Treemap 透视源码与依赖占用，安全移入废纸篓清理 node_modules、target、.venv 与 Xcode DerivedData，一键获取 npm / Go / Gradle 缓存清理命令并找出重复 Git 仓库与 AI 模型大文件。",
+  en: "RepoOtter is an open-source (GPL-3.0), 100% offline developer disk space analyzer & cleaner for macOS, Windows, and Linux. Clean node_modules, target, .venv, and Xcode DerivedData safely to Trash, audit npm/Go/Gradle caches, visualize space with Treemaps, and find duplicate Git repos & AI model weights.",
+};
+
+export const CLEAN_CACHE_DESCRIPTIONS: Record<Lang, string> = {
+  zh: "面向开发者的安全清理指南：使用清单佐证与 Git 跟踪文件拦截，可逆移入废纸篓清理旧项目 node_modules、Rust target、Python .venv、Pods，并一键复制 npm、pnpm、Go、Gradle、Homebrew 与 Xcode DerivedData 官方清理命令。",
+  en: "Safely reclaim tens of gigabytes from idle node_modules, Rust target/, Python .venv, Pods, and global npm, pnpm, Go, Gradle, Homebrew, and Xcode DerivedData caches with manifest & git-tracked safety checks.",
+};
+
+export const DISK_ANALYZER_DESCRIPTIONS: Record<Lang, string> = {
+  zh: "专为开发者设计的交互式 Treemap 磁盘空间分析工具：按源码、依赖、构建产物、.git、IDE 缓存与 AI 模型权重 (.gguf / .safetensors) 六维拆解空间，找出重复克隆的 Git 仓库并智能排除 Git Worktree。",
+  en: "Interactive Treemap disk space analyzer built for developers: separate source code, dependencies, build outputs, .git history, IDE caches, and local AI model weights (.gguf/.safetensors), plus duplicate Git repo detection with Worktree support.",
+};
+
+export const VS_DESCRIPTIONS: Record<Lang, string> = {
+  zh: "客观对比 RepoOtter 与 npkill、WizTree、DaisyDisk 在跨平台、多语言依赖清理、安全废纸篓+Git 护栏、系统开发缓存、Treemap 工程分析与重复仓库识别上的核心差异，帮开发者选对工具。",
+  en: "Compare RepoOtter vs npkill, WizTree, and DaisyDisk across macOS/Windows/Linux support, multi-language dev cleanup, Git-tracked safety guards, global dev caches, Treemap analysis, and duplicate Git repo detection.",
 };
 
 export const RELEASE_DESCRIPTIONS: Record<Lang, string> = {
@@ -41,12 +71,12 @@ export const zh = {
   themeToLight: "亮色",
   themeToDark: "暗色",
   themeToggleTitle: "切换整站暗色/亮色模式",
-  heroPill: "纯原生轻量体积 · 零遥测离线核心 · 支持 IDE & 终端直达 · Cmd+K 命令面板",
-  heroTitleLine1: "散落本机的上百个代码仓库，",
-  heroTitleLine2: "一处找齐、安全瘦身。",
+  heroPill: "开源离线开发者磁盘分析与清理工具 · macOS / Windows / Linux · 零遥测",
+  heroTitleLine1: "开发者磁盘空间分析与清理，",
+  heroTitleLine2: "看清所有仓库、安全释放几十 GB。",
   heroSubtitlePrefix:
-    "毫秒级离线扫描，看穿依赖与构建虚胖，通过安全白名单可逆移入废纸篓；支持依赖包反查、Worktree 精准识别、只读工程体检、Cmd+K 秒速跳转与 ",
-  heroSubtitleSuffix: " 等超大模型权重雷达。",
+    "毫秒级离线扫描本机代码目录，用交互式 Treemap 透视源码、node_modules、target、.venv、Xcode DerivedData 与 Gradle / npm / Go 缓存占用，一键安全移入废纸篓、找出重复 Git 仓库与 ",
+  heroSubtitleSuffix: " 等大体积 AI 模型权重。",
   heroDemoBtn: "交互体验桌面端界面",
   copyBtn: "复制",
   gatekeeperToggle: "macOS 首次打开提示「无法验证开发者」？点此查看一行命令解决",
@@ -124,12 +154,12 @@ export const en: Record<MessageKey, string> = {
   themeToDark: "Dark",
   themeToggleTitle: "Toggle Dark / Light Theme",
   heroPill:
-    "Lightweight Native Binary · Zero Telemetry · IDE & Terminal Auto-Detect · Cmd+K Palette",
-  heroTitleLine1: "Scattered local Git repositories,",
-  heroTitleLine2: "indexed & safely slimmed down.",
+    "Open-Source Offline Developer Disk Analyzer & Cleaner · macOS / Windows / Linux",
+  heroTitleLine1: "Developer disk space analyzer & cleaner",
+  heroTitleLine2: "for Git repos, node_modules & dev caches.",
   heroSubtitlePrefix:
-    "Scan offline in milliseconds, move regeneratable dependencies safely to Trash, reverse-lookup packages, detect Git Worktrees, run read-only health checks, jump via Cmd+K, and spot forgotten ",
-  heroSubtitleSuffix: " model weights.",
+    "Scan local projects offline in milliseconds, inspect source vs. node_modules, target, .venv, Xcode DerivedData, and Gradle / npm / Go caches via interactive Treemaps, safely reclaim space to Trash, find duplicate Git repos & ",
+  heroSubtitleSuffix: " AI model weights.",
   heroDemoBtn: "Try Interactive App UI",
   copyBtn: "Copy",
   gatekeeperToggle:

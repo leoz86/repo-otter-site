@@ -8,18 +8,61 @@ import {
 } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import {
+  CLEAN_CACHE_DESCRIPTIONS,
+  CLEAN_CACHE_TITLES,
   DESCRIPTIONS,
+  DISK_ANALYZER_DESCRIPTIONS,
+  DISK_ANALYZER_TITLES,
   PRIVACY_DESCRIPTIONS,
   PRIVACY_TITLES,
   RELEASE_DESCRIPTIONS,
   RELEASE_TITLES,
   TITLES,
+  VS_DESCRIPTIONS,
+  VS_TITLES,
   translate,
   type Lang,
   type MessageKey,
 } from "./lib/i18n";
 
 const SITE_ORIGIN = "https://www.repootter.dev";
+const LANG_PREF_KEY = "repootter:lang-pref";
+const BOT_UA_RE =
+  /bot|crawl|spider|slurp|mediapartners|bingpreview|facebookexternalhit|twitterbot|linkedinbot|whatsapp|telegrambot|slackbot|discordbot|applebot|yandex|baiduspider|sogou|bytespider|gptbot|claudebot|perplexitybot|lighthouse|headlesschrome/i;
+
+export function saveLangPref(lang: Lang) {
+  if (typeof window === "undefined") return;
+  try {
+    window.localStorage.setItem(LANG_PREF_KEY, lang);
+  } catch {
+    // Ignore storage errors in private browsing modes.
+  }
+}
+
+function readLangPref(): Lang | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const val = window.localStorage.getItem(LANG_PREF_KEY);
+    return val === "zh" || val === "en" ? val : null;
+  } catch {
+    return null;
+  }
+}
+
+function detectBrowserLang(): Lang {
+  if (typeof navigator === "undefined") return "zh";
+  const candidates =
+    Array.isArray(navigator.languages) && navigator.languages.length > 0
+      ? navigator.languages
+      : [navigator.language];
+  for (const entry of candidates) {
+    if (!entry) continue;
+    const lower = entry.toLowerCase();
+    if (lower.startsWith("zh")) return "zh";
+    return "en";
+  }
+  return "zh";
+}
 
 export function langFromPathname(pathname: string): Lang {
   return pathname === "/en" || pathname.startsWith("/en/") ? "en" : "zh";
@@ -76,6 +119,7 @@ export function I18nProvider({ children }: { children: ReactNode }) {
 
   const setLang = useCallback(
     (next: Lang) => {
+      saveLangPref(next);
       if (next === lang) return;
       navigate(localePath(next, basePath) + hash);
     },
@@ -83,8 +127,29 @@ export function I18nProvider({ children }: { children: ReactNode }) {
   );
 
   const toggleLanguage = useCallback(() => {
+    saveLangPref(otherLang);
     navigate(switchPath);
-  }, [navigate, switchPath]);
+  }, [navigate, otherLang, switchPath]);
+
+  // On first visit to the root path ("/") by a real browser (not a search
+  // crawler), redirect smoothly to /en when the browser language is non-Chinese
+  // unless the user has explicitly chosen a language before. Keeping "/" HTTP 200
+  // preserves bilingual SEO indexing while matching browser language for visitors.
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    if (pathname !== "/" && pathname !== "") return;
+    if (BOT_UA_RE.test(navigator.userAgent || "")) return;
+    const saved = readLangPref();
+    if (saved) {
+      if (saved === "en") {
+        navigate(`/en${hash}`, { replace: true });
+      }
+      return;
+    }
+    if (detectBrowserLang() === "en") {
+      navigate(`/en${hash}`, { replace: true });
+    }
+  }, [pathname, hash, navigate]);
 
   const lp = useCallback((to: string) => localePath(lang, to), [lang]);
 
@@ -94,7 +159,19 @@ export function I18nProvider({ children }: { children: ReactNode }) {
     let title = TITLES[lang];
     let desc = DESCRIPTIONS[lang];
     let canonicalBase = "/";
-    if (basePath.startsWith("/releases")) {
+    if (basePath.startsWith("/clean-dev-cache")) {
+      title = CLEAN_CACHE_TITLES[lang];
+      desc = CLEAN_CACHE_DESCRIPTIONS[lang];
+      canonicalBase = "/clean-dev-cache";
+    } else if (basePath.startsWith("/disk-space-analyzer")) {
+      title = DISK_ANALYZER_TITLES[lang];
+      desc = DISK_ANALYZER_DESCRIPTIONS[lang];
+      canonicalBase = "/disk-space-analyzer";
+    } else if (basePath.startsWith("/vs/npkill-wiztree")) {
+      title = VS_TITLES[lang];
+      desc = VS_DESCRIPTIONS[lang];
+      canonicalBase = "/vs/npkill-wiztree";
+    } else if (basePath.startsWith("/releases")) {
       title = RELEASE_TITLES[lang];
       desc = RELEASE_DESCRIPTIONS[lang];
       canonicalBase = "/releases";

@@ -1,5 +1,6 @@
 node_modules/
 dist/
+dist-ssr/
 .DS_Store
 
 # 应用安装包放在 GitHub Release，不进仓库。
