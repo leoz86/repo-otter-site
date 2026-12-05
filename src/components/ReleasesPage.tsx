@@ -2,13 +2,14 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft, Calendar, Download, ExternalLink, RefreshCw, Tag } from "lucide-react";
 import { useI18n } from "../i18n";
-import { NOTE_LANGUAGES, RECORD, useVersions } from "../lib/versions";
+import { NOTE_LANGUAGES, RECORD } from "../lib/versions";
+import { useRelease } from "../lib/release";
 
 type NoteFilter = "current" | "all";
 
 export function ReleasesPage() {
   const { t, lang } = useI18n();
-  const { record, loading, error, reload } = useVersions();
+  const { record, loading, error, reload } = useRelease();
   const [noteFilter, setNoteFilter] = useState<NoteFilter>("current");
 
   const preferredNoteKey = lang === "en" ? "en-US" : "zh-CN";

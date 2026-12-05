@@ -8,7 +8,14 @@ import {
   type ReactNode,
 } from "react";
 import { useLocation } from "react-router-dom";
-import { RELEASE_TITLES, TITLES, translate, type Lang, type MessageKey } from "./lib/i18n";
+import {
+  PRIVACY_TITLES,
+  RELEASE_TITLES,
+  TITLES,
+  translate,
+  type Lang,
+  type MessageKey,
+} from "./lib/i18n";
 
 interface I18nValue {
   lang: Lang;
@@ -46,8 +53,13 @@ export function I18nProvider({ children }: { children: ReactNode }) {
   }, [lang]);
 
   useEffect(() => {
-    const isReleases = pathname.startsWith("/releases");
-    document.title = isReleases ? RELEASE_TITLES[lang] : TITLES[lang];
+    if (pathname.startsWith("/releases")) {
+      document.title = RELEASE_TITLES[lang];
+    } else if (pathname.startsWith("/privacy")) {
+      document.title = PRIVACY_TITLES[lang];
+    } else {
+      document.title = TITLES[lang];
+    }
   }, [lang, pathname]);
 
   const toggleLanguage = useCallback(() => {

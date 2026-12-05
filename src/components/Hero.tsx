@@ -1,26 +1,46 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
+import { Check, Copy, Download as DownloadIcon, ShieldCheck } from "lucide-react";
 import { useI18n } from "../i18n";
 import { useToast } from "../lib/toast";
-import { OS_CONFIGS, detectOS, type OsKey } from "../lib/downloads";
-import { AppPreview } from "./AppPreview";
+import { useRelease } from "../lib/release";
+import {
+  MD5SUMS_URL,
+  buildOsConfigs,
+  detectOS,
+  type OsKey,
+} from "../lib/downloads";
+import { AppShowcase } from "./AppShowcase";
 
 const OS_KEYS: OsKey[] = ["mac-arm", "mac-intel", "win", "linux"];
 
 export function Hero() {
   const { lang, t } = useI18n();
   const { showToast, copyText } = useToast();
+  const { version, manifest, md5ByFile } = useRelease();
 
   const [selectedOS, setSelectedOS] = useState<OsKey>(() => detectOS());
   const [gatekeeperOpen, setGatekeeperOpen] = useState(false);
+  const [copiedMd5, setCopiedMd5] = useState(false);
 
-  const cfg = OS_CONFIGS[selectedOS];
+  const osConfigs = useMemo(
+    () => buildOsConfigs(version, manifest, md5ByFile),
+    [version, manifest, md5ByFile],
+  );
+  const cfg = osConfigs[selectedOS];
 
   function handleDownloadClick() {
     showToast(
       lang === "zh"
-        ? `正在下载 ${cfg.file}...`
-        : `Downloading ${cfg.file}...`,
+        ? `正在下载 ${cfg.zhTitle} 安装包…`
+        : `Downloading ${cfg.enTitle} installer…`,
     );
+  }
+
+  function handleCopyMd5() {
+    if (!cfg.md5) return;
+    copyText(cfg.md5);
+    setCopiedMd5(true);
+    window.setTimeout(() => setCopiedMd5(false), 1500);
   }
 
   return (
@@ -32,7 +52,9 @@ export function Hero() {
         {/* 核心卖点胶囊 */}
         <div className="inline-flex flex-wrap items-center justify-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-50/90 border border-indigo-200/80 text-xs font-mono font-medium text-indigo-700 dark:bg-indigo-500/10 dark:border-indigo-500/25 dark:text-indigo-300 mb-6">
           <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-          <span>{t("heroPill")}</span>
+          <span>
+            v{version} · {t("heroPill")}
+          </span>
         </div>
 
         {/* 主标题 */}
@@ -51,9 +73,8 @@ export function Hero() {
           {t("heroSubtitleSuffix")}
         </p>
 
-        {/* 智能 OS 识别下载器 */}
+        {/* 智能 OS 识别下载器（不展示完整文件名，仅显示下载与 MD5 校验提示） */}
         <div className="max-w-xl mx-auto mb-14">
-          {/* 平台选择 Pill */}
           <div className="inline-flex flex-wrap justify-center items-center p-1 rounded-xl bg-slate-100 border border-slate-200/90 dark:bg-zinc-900 dark:border-zinc-800 mb-4 text-xs font-medium">
             {OS_KEYS.map((key) => {
               const active = selectedOS === key;
@@ -68,23 +89,25 @@ export function Hero() {
                       : "px-3 py-1.5 rounded-lg transition-all cursor-pointer text-slate-600 hover:text-slate-900 dark:text-zinc-400 dark:hover:text-zinc-200"
                   }
                 >
-                  {OS_CONFIGS[key].label}
+                  {osConfigs[key].label}
                 </button>
               );
             })}
           </div>
 
-          {/* 主下载按钮 */}
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-3.5">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-3">
             <a
               href={cfg.url}
               onClick={handleDownloadClick}
               className="w-full sm:w-auto flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 dark:bg-indigo-500 dark:hover:bg-indigo-600 text-white font-semibold text-sm sm:text-base shadow-lg shadow-indigo-600/25 transition-all cursor-pointer"
             >
-              <svg className="w-5 h-5 shrink-0" fill="none" stroke="currentColor" strokeWidth="2.2" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-              </svg>
-              <span>{lang === "zh" ? cfg.zhLabel : cfg.enLabel}</span>
+              <DownloadIcon size={18} className="shrink-0" />
+              <span>
+                {t("dlBtn")} · {lang === "zh" ? cfg.zhTitle : cfg.enTitle}
+              </span>
+              <span className="px-1.5 py-0.5 rounded bg-white/15 font-mono text-xs">
+                {cfg.size}
+              </span>
             </a>
 
             <a
@@ -96,38 +119,72 @@ export function Hero() {
             </a>
           </div>
 
-          {/* macOS Gatekeeper 折叠提示 */}
-          <div className="mt-3">
-            <button
-              type="button"
-              onClick={() => setGatekeeperOpen((v) => !v)}
-              className="inline-flex items-center gap-1.5 text-xs text-slate-500 hover:text-slate-800 dark:text-zinc-400 dark:hover:text-zinc-200 transition-colors cursor-pointer"
-            >
-              <svg className="w-3.5 h-3.5 text-indigo-500" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
-              <span>{t("gatekeeperToggle")}</span>
-            </button>
-            {gatekeeperOpen && (
-              <div className="mt-2 p-3 rounded-xl bg-white border border-slate-200 dark:bg-zinc-900 dark:border-zinc-800 text-left text-xs text-slate-600 dark:text-zinc-400 max-w-md mx-auto">
-                <p className="mb-1.5">{t("gatekeeperDesc")}</p>
-                <div className="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200 dark:bg-zinc-950 dark:border-zinc-800 font-mono text-[11px] text-indigo-600 dark:text-indigo-400">
-                  <code className="truncate">xattr -cr /Applications/RepoOtter.app</code>
-                  <button
-                    type="button"
-                    onClick={() => copyText("xattr -cr /Applications/RepoOtter.app")}
-                    className="shrink-0 text-slate-500 hover:text-indigo-600 dark:text-zinc-400 dark:hover:text-indigo-300 font-semibold cursor-pointer"
-                  >
-                    {t("copyBtn")}
-                  </button>
-                </div>
-              </div>
+          {/* MD5 校验提示条 */}
+          <div className="inline-flex flex-wrap items-center justify-center gap-2 px-3.5 py-2 rounded-xl bg-white/90 dark:bg-zinc-900/90 border border-slate-200 dark:border-zinc-800 text-[11px] text-slate-600 dark:text-zinc-400">
+            <ShieldCheck size={13} className="text-emerald-500 shrink-0" />
+            <span className="font-semibold text-slate-700 dark:text-zinc-200">
+              {t("dlMd5Label")}:
+            </span>
+            {cfg.md5 ? (
+              <>
+                <code className="font-mono text-indigo-600 dark:text-indigo-300 select-all">
+                  {cfg.md5}
+                </code>
+                <button
+                  type="button"
+                  onClick={handleCopyMd5}
+                  className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-slate-100 hover:bg-slate-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-slate-700 dark:text-zinc-200 font-medium cursor-pointer transition-colors"
+                >
+                  {copiedMd5 ? <Check size={11} className="text-emerald-500" /> : <Copy size={11} />}
+                  <span>{t("copyBtn")}</span>
+                </button>
+              </>
+            ) : (
+              <a
+                href={MD5SUMS_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-mono text-indigo-600 dark:text-indigo-400 hover:underline"
+              >
+                MD5SUMS
+              </a>
             )}
+            <span className="hidden sm:inline text-slate-400 dark:text-zinc-500">
+              · {lang === "zh" ? cfg.verifyHintZh : cfg.verifyHintEn}
+            </span>
           </div>
+
+          {/* macOS Gatekeeper 折叠提示 */}
+          {(selectedOS === "mac-arm" || selectedOS === "mac-intel") && (
+            <div className="mt-3">
+              <button
+                type="button"
+                onClick={() => setGatekeeperOpen((v) => !v)}
+                className="inline-flex items-center gap-1.5 text-xs text-slate-500 hover:text-slate-800 dark:text-zinc-400 dark:hover:text-zinc-200 transition-colors cursor-pointer"
+              >
+                <span>{t("gatekeeperToggle")}</span>
+              </button>
+              {gatekeeperOpen && (
+                <div className="mt-2 p-3 rounded-xl bg-white border border-slate-200 dark:bg-zinc-900 dark:border-zinc-800 text-left text-xs text-slate-600 dark:text-zinc-400 max-w-md mx-auto">
+                  <p className="mb-1.5">{t("gatekeeperDesc")}</p>
+                  <div className="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200 dark:bg-zinc-950 dark:border-zinc-800 font-mono text-[11px] text-indigo-600 dark:text-indigo-400">
+                    <code className="truncate">xattr -cr /Applications/RepoOtter.app</code>
+                    <button
+                      type="button"
+                      onClick={() => copyText("xattr -cr /Applications/RepoOtter.app")}
+                      className="shrink-0 text-slate-500 hover:text-indigo-600 dark:text-zinc-400 dark:hover:text-indigo-300 font-semibold cursor-pointer"
+                    >
+                      {t("copyBtn")}
+                    </button>
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
         </div>
 
-        {/* 3. 像素级还原的桌面端应用实时交互模拟器 */}
-        <AppPreview />
+        {/* 真实 0.2.0-beta 桌面端界面截图巡礼 */}
+        <AppShowcase />
       </div>
     </section>
   );

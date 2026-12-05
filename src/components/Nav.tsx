@@ -1,36 +1,40 @@
 import { Link } from "react-router-dom";
 import { useI18n } from "../i18n";
 import { useTheme } from "../lib/theme";
-import { APP_VERSION_DISPLAY } from "../lib/downloads";
+import { useRelease } from "../lib/release";
 
 export function Nav() {
   const { lang, toggleLanguage, t } = useI18n();
   const { siteDark, toggleSiteTheme } = useTheme();
+  const { versionDisplay } = useRelease();
 
   return (
     <header className="fixed top-0 inset-x-0 z-40 glass-header transition-colors">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
         {/* 品牌标识 */}
-        <Link to="/" className="flex items-center gap-2.5 shrink-0 group">
-          <img
-            src="/images/icon-small.png"
-            alt="RepoOtter"
-            className="w-8 h-8 rounded-lg shadow-sm shadow-indigo-600/25 group-hover:scale-105 transition-transform"
-          />
-          <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 shrink-0">
+          <Link to="/" className="flex items-center gap-2.5 group">
+            <img
+              src="/images/icon-small.png"
+              alt="RepoOtter"
+              className="w-8 h-8 rounded-lg shadow-sm shadow-indigo-600/25 group-hover:scale-105 transition-transform"
+            />
             <span className="font-bold text-base tracking-tight text-slate-900 dark:text-white">
               RepoOtter
             </span>
             <span className="hidden sm:inline font-medium text-xs text-slate-500 dark:text-zinc-400">
               {t("brandSub")}
             </span>
-            <span className="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-mono font-medium bg-indigo-50 text-indigo-700 border border-indigo-200/80 dark:bg-indigo-500/10 dark:text-indigo-300 dark:border-indigo-500/25">
-              {APP_VERSION_DISPLAY} · GPL-3.0
-            </span>
-          </div>
-        </Link>
+          </Link>
+          <Link
+            to="/releases"
+            className="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-mono font-medium bg-indigo-50 text-indigo-700 border border-indigo-200/80 dark:bg-indigo-500/10 dark:text-indigo-300 dark:border-indigo-500/25 hover:border-indigo-400 transition-colors"
+          >
+            {versionDisplay} · GPL-3.0
+          </Link>
+        </div>
 
-        {/* 5 个精简核心锚点 */}
+        {/* 核心导航 */}
         <nav className="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-600 dark:text-zinc-400">
           <Link to="/#preview" className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
             {t("navPreview")}
@@ -38,18 +42,18 @@ export function Nav() {
           <Link to="/#xray" className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
             {t("navXray")}
           </Link>
-          <Link to="/#cleanup" className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
-            {t("navCleanup")}
-          </Link>
-          <Link to="/#privacy" className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
+          <Link to="/privacy" className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
             {t("navPrivacy")}
+          </Link>
+          <Link to="/releases" className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
+            {t("footReleases")}
           </Link>
           <Link to="/#download" className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
             {t("navDownload")}
           </Link>
         </nav>
 
-        {/* 右侧操作组：整站明暗切换 + 中/英切换 + GitHub Star + 下载 CTA */}
+        {/* 右侧操作组 */}
         <div className="flex items-center gap-2">
           <button
             type="button"
@@ -94,7 +98,7 @@ export function Nav() {
               />
             </svg>
             <span className="text-amber-500">★</span>
-            <span>Star · GPL-3.0</span>
+            <span>Star</span>
           </a>
 
           <Link

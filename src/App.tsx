@@ -5,6 +5,7 @@ import { SpotlightCards } from "./components/SpotlightCards";
 import { Privacy } from "./components/Privacy";
 import { DownloadSection } from "./components/Download";
 import { ReleasesPage } from "./components/ReleasesPage";
+import { PrivacyPage } from "./components/PrivacyPage";
 import { Footer } from "./components/Footer";
 import { ScrollToHash } from "./components/ScrollToHash";
 
@@ -28,6 +29,7 @@ export default function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/releases" element={<ReleasesPage />} />
+        <Route path="/privacy" element={<PrivacyPage />} />
         <Route path="*" element={<Home />} />
       </Routes>
 
