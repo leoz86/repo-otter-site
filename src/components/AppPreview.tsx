@@ -8,6 +8,7 @@ import {
   Copy,
   Download,
   Eye,
+  File,
   FileCode2,
   FileSpreadsheet,
   FileText,
@@ -34,11 +35,167 @@ import { useI18n } from "../i18n";
 import { useTheme } from "../lib/theme";
 import { useToast } from "../lib/toast";
 import { useRelease } from "../lib/release";
+import {
+  PROJECT_HISTORY,
+  PROJECT_TREES,
+  type DemoTreeNode,
+  type NodeCategory,
+} from "./appPreviewDetails";
 
 type AppTab = "list" | "space" | "cleanup" | "about";
 type SpaceSubTab = "usage" | "reclaim";
-type DetailTab = "overview" | "deps" | "readme";
+type DetailTab = "overview" | "readme" | "deps" | "structure" | "history";
 type ProjectView = "all" | "attention" | "pinned" | "recent";
+
+const TREE_CLASS_COLORS: Record<NodeCategory, string> = {
+  source: "text-indigo-500",
+  deps: "text-amber-500",
+  build: "text-slate-400",
+  vcs: "text-violet-500",
+  ide: "text-cyan-500",
+  cache: "text-zinc-400",
+};
+
+function categoryLabel(cat: NodeCategory, isZh: boolean): string {
+  switch (cat) {
+    case "deps":
+      return isZh ? "依赖" : "deps";
+    case "build":
+      return isZh ? "构建" : "build";
+    case "vcs":
+      return isZh ? "版本库" : "vcs";
+    case "ide":
+      return "IDE";
+    case "cache":
+      return isZh ? "缓存" : "cache";
+    default:
+      return isZh ? "源码" : "source";
+  }
+}
+
+function collectDirKeys(node: DemoTreeNode, prefix = ""): string[] {
+  const key = prefix ? `${prefix}/${node.name}` : node.name;
+  if (node.kind !== "dir" || !node.children?.length) return [];
+  const res = [key];
+  for (const child of node.children) {
+    res.push(...collectDirKeys(child, key));
+  }
+  return res;
+}
+
+function TreeRows({
+  node,
+  prefix,
+  depth,
+  basePath,
+  openKeys,
+  onToggle,
+  onCopyPath,
+  isZh,
+  hoverRow,
+  muted,
+  faint,
+}: {
+  node: DemoTreeNode;
+  prefix: string;
+  depth: number;
+  basePath: string;
+  openKeys: Set<string>;
+  onToggle: (key: string) => void;
+  onCopyPath: (fullPath: string) => void;
+  isZh: boolean;
+  hoverRow: string;
+  muted: string;
+  faint: string;
+}) {
+  const key = prefix ? `${prefix}/${node.name}` : node.name;
+  const fullPath = depth === 0 ? basePath : `${basePath}/${key.split("/").slice(1).join("/")}`;
+  const isDir = node.kind === "dir";
+  const children = node.children ?? [];
+  const isOpen = openKeys.has(key);
+  const known = Boolean(node.tool) && node.category && node.category !== "source";
+  const folderColor = node.category ? TREE_CLASS_COLORS[node.category] : "text-amber-500";
+
+  return (
+    <div>
+      <div
+        onClick={() => {
+          if (isDir && children.length > 0) onToggle(key);
+          else onCopyPath(fullPath);
+        }}
+        style={{ paddingLeft: depth * 14 + 4 }}
+        title={isDir && children.length > 0 ? (isZh ? "点击展开/折叠目录" : "Click to toggle folder") : fullPath}
+        className={`group flex items-center gap-1.5 rounded-md pr-2 py-1 cursor-pointer transition ${hoverRow}`}
+      >
+        {isDir && children.length > 0 ? (
+          <span className={`grid h-4 w-4 shrink-0 place-items-center ${faint}`}>
+            {isOpen ? <ChevronDown size={12} /> : <ChevronRight size={12} />}
+          </span>
+        ) : (
+          <span className="h-4 w-4 shrink-0" />
+        )}
+
+        {isDir ? (
+          isOpen ? (
+            <FolderOpen size={13} className={`shrink-0 ${folderColor}`} />
+          ) : (
+            <Folder size={13} className={`shrink-0 ${folderColor}`} />
+          )
+        ) : (
+          <File size={12} className={`shrink-0 ${faint}`} />
+        )}
+
+        <span className={`min-w-0 truncate ${isDir ? "font-medium" : muted}`}>
+          {node.name}
+        </span>
+
+        {known && node.category && (
+          <span className={`shrink-0 text-[10px] ${faint}`}>
+            {node.tool} · {categoryLabel(node.category, isZh)}
+          </span>
+        )}
+
+        {children.length > 0 && (
+          <span className={`shrink-0 text-[10px] tabular-nums ${faint}`}>{children.length}</span>
+        )}
+
+        <button
+          type="button"
+          onClick={(e) => {
+            e.stopPropagation();
+            onCopyPath(fullPath);
+          }}
+          title={isZh ? "复制路径" : "Copy path"}
+          className={`ml-auto opacity-0 group-hover:opacity-100 p-0.5 rounded ${faint} hover:text-indigo-500 transition cursor-pointer`}
+        >
+          <Copy size={11} />
+        </button>
+
+        <span className={`w-16 shrink-0 text-right font-mono text-[11px] tabular-nums ${faint}`}>
+          {node.size}
+        </span>
+      </div>
+
+      {isDir && isOpen &&
+        children.map((child) => (
+          <TreeRows
+            key={`${key}/${child.name}`}
+            node={child}
+            prefix={key}
+            depth={depth + 1}
+            basePath={basePath}
+            openKeys={openKeys}
+            onToggle={onToggle}
+            onCopyPath={onCopyPath}
+            isZh={isZh}
+            hoverRow={hoverRow}
+            muted={muted}
+            faint={faint}
+          />
+        ))}
+    </div>
+  );
+}
 
 interface DemoProject {
   id: string;
@@ -578,6 +735,11 @@ export function AppPreview() {
   const [copiedCache, setCopiedCache] = useState<string | null>(null);
   const [dupOpen, setDupOpen] = useState(true);
 
+  // Interactive code structure tree & git history states
+  const [treeOpenByProject, setTreeOpenByProject] = useState<Record<string, Set<string>>>({});
+  const [historyBranchByProject, setHistoryBranchByProject] = useState<Record<string, string>>({});
+  const [copiedCommit, setCopiedCommit] = useState<string | null>(null);
+
   const filteredProjects = useMemo(() => {
     return projects.filter((p) => {
       if (scopeDir && p.dir !== scopeDir) return false;
@@ -654,7 +816,50 @@ export function AppPreview() {
     }));
   }, [projects, scopeDir]);
 
-  // Quick tour presets replacing all 8 static screenshots!
+  const activeTree = PROJECT_TREES[activeProject.id] ?? null;
+  const activeTreeOpenKeys = useMemo(() => {
+    const saved = treeOpenByProject[activeProject.id];
+    if (saved) return saved;
+    if (!activeTree) return new Set<string>();
+    const defaults = new Set<string>([activeTree.name]);
+    const srcChild = activeTree.children?.find((c) => c.name === "src" || c.name === "internal" || c.name === "weights");
+    if (srcChild) defaults.add(`${activeTree.name}/${srcChild.name}`);
+    return defaults;
+  }, [treeOpenByProject, activeProject.id, activeTree]);
+
+  const toggleTreeKey = (key: string) => {
+    setTreeOpenByProject((prev) => {
+      const next = new Set(activeTreeOpenKeys);
+      if (next.has(key)) next.delete(key);
+      else next.add(key);
+      return { ...prev, [activeProject.id]: next };
+    });
+  };
+
+  const expandAllTree = () => {
+    if (!activeTree) return;
+    setTreeOpenByProject((prev) => ({
+      ...prev,
+      [activeProject.id]: new Set(collectDirKeys(activeTree)),
+    }));
+  };
+
+  const collapseAllTree = () => {
+    if (!activeTree) return;
+    setTreeOpenByProject((prev) => ({
+      ...prev,
+      [activeProject.id]: new Set([activeTree.name]),
+    }));
+  };
+
+  const activeBranches = PROJECT_HISTORY[activeProject.id] ?? [];
+  const selectedHistoryBranch =
+    activeBranches.find((b) => b.name === historyBranchByProject[activeProject.id]) ??
+    activeBranches.find((b) => b.current) ??
+    activeBranches[0] ??
+    null;
+
+  // Quick tour presets replacing all static screenshots + interactive code tree & git history
   const jumpTour = (scene: string) => {
     setOpenWithOpen(false);
     setPaletteOpen(false);
@@ -669,6 +874,16 @@ export function AppPreview() {
         setProjectView("all");
         setQuery("");
         setSelectedId("aurora-web");
+        break;
+      case "structure":
+        setTab("list");
+        setSelectedId("aurora-web");
+        setDetailTab("structure");
+        break;
+      case "history":
+        setTab("list");
+        setSelectedId("aurora-web");
+        setDetailTab("history");
         break;
       case "reclaim":
         setTab("space");
@@ -712,17 +927,21 @@ export function AppPreview() {
     ? "palette"
     : openWithOpen && tab === "list"
       ? "openwith"
-      : tab === "list" && detailTab === "deps"
-        ? "deps"
-        : tab === "list"
-          ? "list"
-          : tab === "space" && spaceSub === "reclaim"
-            ? "reclaim"
-            : tab === "space"
-              ? "space"
-              : tab === "cleanup"
-                ? "cleanup"
-                : "backup";
+      : tab === "list" && detailTab === "structure"
+        ? "structure"
+        : tab === "list" && detailTab === "history"
+          ? "history"
+          : tab === "list" && detailTab === "deps"
+            ? "deps"
+            : tab === "list"
+              ? "list"
+              : tab === "space" && spaceSub === "reclaim"
+                ? "reclaim"
+                : tab === "space"
+                  ? "space"
+                  : tab === "cleanup"
+                    ? "cleanup"
+                    : "backup";
 
   const handleScan = () => {
     if (scanning) return;
@@ -792,6 +1011,8 @@ export function AppPreview() {
 
   const TOUR_PILLS = [
     { key: "list", zh: "项目台账与体检", en: "Projects & Health" },
+    { key: "structure", zh: "代码目录树", en: "Code Structure" },
+    { key: "history", zh: "分支与提交记录", en: "Branches & History" },
     { key: "reclaim", zh: "绿灯废纸篓清理", en: "Safe Trash Cleanup" },
     { key: "cleanup", zh: "系统缓存官方命令", en: "Machine Caches" },
     { key: "palette", zh: "⌘K 命令面板", en: "⌘K Palette" },
@@ -1447,13 +1668,15 @@ export function AppPreview() {
                   </div>
                 </div>
 
-                {/* 详情页签 */}
-                <div className={`px-3 py-1.5 border-b ${border} flex gap-1 text-xs`}>
+                {/* 详情页签（与实机 DetailPanel.tsx 一致） */}
+                <div className={`px-3 py-1.5 border-b ${border} flex flex-wrap gap-1 text-xs`}>
                   {(
                     [
                       { key: "overview", zh: "概览", en: "Overview" },
-                      { key: "deps", zh: "依赖占用", en: "Dependencies" },
                       { key: "readme", zh: "README", en: "README" },
+                      { key: "deps", zh: "依赖占用", en: "Dependencies" },
+                      { key: "structure", zh: "代码目录", en: "Structure" },
+                      { key: "history", zh: "提交记录", en: "History" },
                     ] as const
                   ).map((dt) => (
                     <button
@@ -1713,6 +1936,197 @@ export function AppPreview() {
                     <div className={`rounded-xl border ${border} ${subBg} p-4 font-mono text-xs whitespace-pre-wrap leading-6`}>
                       {activeProject.readme}
                     </div>
+                  )}
+
+                  {/* 代码目录（1:1 复刻 StructureTree.tsx） */}
+                  {detailTab === "structure" && (
+                    <div className="space-y-2.5">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span className={`text-[11px] ${faint}`}>
+                          {isZh
+                            ? "仅只读解析目录结构与体积，不读取代码正文 · 点击文件夹可展开/折叠"
+                            : "Read-only folder tree & sizes · Click folders to expand or collapse"}
+                        </span>
+                        <div className="flex items-center gap-1.5 text-[11px]">
+                          <button
+                            type="button"
+                            onClick={expandAllTree}
+                            className={`px-2 py-0.5 rounded border ${border} ${muted} ${hoverInk} cursor-pointer`}
+                          >
+                            {isZh ? "全部展开" : "Expand all"}
+                          </button>
+                          <button
+                            type="button"
+                            onClick={collapseAllTree}
+                            className={`px-2 py-0.5 rounded border ${border} ${muted} ${hoverInk} cursor-pointer`}
+                          >
+                            {isZh ? "折叠" : "Collapse"}
+                          </button>
+                        </div>
+                      </div>
+
+                      {activeTree ? (
+                        <div className={`rounded-xl border ${border} ${subBg} p-2`}>
+                          <TreeRows
+                            node={activeTree}
+                            prefix=""
+                            depth={0}
+                            basePath={activeProject.fullPath}
+                            openKeys={activeTreeOpenKeys}
+                            onToggle={toggleTreeKey}
+                            onCopyPath={(fullPath) => {
+                              copyText(fullPath);
+                              showToast(
+                                isZh ? `已复制路径：${fullPath}` : `Copied path: ${fullPath}`,
+                              );
+                            }}
+                            isZh={isZh}
+                            hoverRow={hoverRow}
+                            muted={muted}
+                            faint={faint}
+                          />
+                        </div>
+                      ) : (
+                        <p className={faint}>{isZh ? "没有可展示的目录结构" : "No directory structure"}</p>
+                      )}
+                    </div>
+                  )}
+
+                  {/* 提交记录（1:1 复刻 DetailPanel.tsx 分支 + 提交历史双栏布局） */}
+                  {detailTab === "history" && (
+                    !activeProject.branch || activeBranches.length === 0 ? (
+                      <div className={`rounded-xl border ${border} ${subBg} p-6 text-center text-xs ${faint}`}>
+                        {isZh
+                          ? "不是 Git 仓库（该目录仅包含本地文件与模型权重）"
+                          : "Not a Git repository"}
+                      </div>
+                    ) : (
+                      <div className="flex flex-col sm:flex-row gap-3">
+                        {/* 左侧本地分支列表 */}
+                        <div className="sm:w-36 shrink-0">
+                          <div className={`pb-1.5 text-[10px] font-semibold uppercase tracking-wider ${faint}`}>
+                            {isZh ? "本地分支" : "Branches"}
+                          </div>
+                          <div className="space-y-0.5">
+                            {activeBranches.map((br) => {
+                              const active = selectedHistoryBranch?.name === br.name;
+                              return (
+                                <button
+                                  key={br.name}
+                                  type="button"
+                                  onClick={() =>
+                                    setHistoryBranchByProject((prev) => ({
+                                      ...prev,
+                                      [activeProject.id]: br.name,
+                                    }))
+                                  }
+                                  className={`flex w-full items-center gap-1.5 rounded-md px-2 py-1.5 text-left transition cursor-pointer ${
+                                    active
+                                      ? appDark
+                                        ? "bg-indigo-500/20 text-indigo-300 font-medium"
+                                        : "bg-indigo-50 text-indigo-600 font-medium"
+                                      : `${muted} ${hoverRow} ${hoverInk}`
+                                  }`}
+                                >
+                                  <GitBranch size={11} className="shrink-0" />
+                                  <span className="min-w-0 flex-1 truncate text-[11px] font-mono">
+                                    {br.name}
+                                  </span>
+                                  {br.current && (
+                                    <span className="shrink-0 text-[9px] text-indigo-500" title={isZh ? "当前分支" : "Current"}>
+                                      ●
+                                    </span>
+                                  )}
+                                  {br.ahead > 0 && (
+                                    <span className="shrink-0 rounded bg-amber-500/15 px-1 text-[9px] text-amber-600 dark:text-amber-400">
+                                      {br.ahead}
+                                    </span>
+                                  )}
+                                </button>
+                              );
+                            })}
+                          </div>
+                        </div>
+
+                        {/* 右侧提交时间线 */}
+                        {selectedHistoryBranch && (
+                          <div className="min-w-0 flex-1 space-y-2">
+                            <div className={`flex flex-wrap items-center gap-2 rounded-lg border ${border} ${subBg} px-3 py-2 text-[11px]`}>
+                              <GitBranch size={12} className={`shrink-0 ${faint}`} />
+                              <span className="font-mono font-semibold">{selectedHistoryBranch.name}</span>
+                              {selectedHistoryBranch.remote && (
+                                <span className={`truncate font-mono ${faint}`}>
+                                  {selectedHistoryBranch.remote}/{selectedHistoryBranch.remoteBranch}
+                                </span>
+                              )}
+                              <span className={`ml-auto shrink-0 ${faint}`}>
+                                {selectedHistoryBranch.ahead > 0
+                                  ? isZh
+                                    ? `领先 ${selectedHistoryBranch.ahead} 个提交`
+                                    : `${selectedHistoryBranch.ahead} ahead`
+                                  : isZh
+                                    ? "无未推送提交"
+                                    : "Up to date"}
+                                {selectedHistoryBranch.behind > 0 &&
+                                  (isZh
+                                    ? ` · 落后 ${selectedHistoryBranch.behind} 个提交`
+                                    : ` · ${selectedHistoryBranch.behind} behind`)}
+                              </span>
+                            </div>
+
+                            <div className="space-y-0.5">
+                              {selectedHistoryBranch.commits.map((commit) => (
+                                <div
+                                  key={commit.hash}
+                                  className={`rounded-lg px-2.5 py-1.5 transition ${hoverRow}`}
+                                >
+                                  <div className="flex items-baseline gap-2">
+                                    <button
+                                      type="button"
+                                      onClick={() => {
+                                        copyText(commit.hash);
+                                        setCopiedCommit(commit.hash);
+                                        showToast(
+                                          isZh
+                                            ? `已复制完整提交哈希 ${commit.short}`
+                                            : `Copied commit hash ${commit.short}`,
+                                        );
+                                        window.setTimeout(
+                                          () => setCopiedCommit((h) => (h === commit.hash ? null : h)),
+                                          1400,
+                                        );
+                                      }}
+                                      title={isZh ? "点击复制完整 Commit SHA" : "Click to copy full commit SHA"}
+                                      className={`shrink-0 font-mono text-[10px] hover:text-indigo-500 cursor-pointer ${
+                                        copiedCommit === commit.hash ? "text-emerald-500" : faint
+                                      }`}
+                                    >
+                                      {copiedCommit === commit.hash ? "copied" : commit.short}
+                                    </button>
+                                    <span className="min-w-0 flex-1 truncate text-[12px]">
+                                      {commit.message}
+                                    </span>
+                                    {commit.local ? (
+                                      <span className="shrink-0 rounded bg-amber-500/15 px-1.5 py-px text-[10px] text-amber-600 dark:text-amber-400">
+                                        {isZh ? "仅本地" : "Local"}
+                                      </span>
+                                    ) : (
+                                      <span className="shrink-0 rounded bg-emerald-500/15 px-1.5 py-px text-[10px] text-emerald-600 dark:text-emerald-400">
+                                        {isZh ? "已推送" : "Remote"}
+                                      </span>
+                                    )}
+                                  </div>
+                                  <div className={`mt-0.5 flex items-center gap-2 pl-[54px] text-[10px] ${faint}`}>
+                                    <span className="truncate">{commit.author}</span>
+                                    <span className="shrink-0 font-mono">{commit.date}</span>
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                    )
                   )}
                 </div>
               </div>
