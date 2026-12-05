@@ -6,18 +6,132 @@
     <title>獭库 RepoOtter · 散落本机的代码仓库，一处找齐、安全瘦身</title>
     <meta
       name="description"
-      content="毫秒级离线扫描本机代码仓库，绿灯安全清理可重建依赖与构建产物、系统缓存官方清理命令、依赖反查、Worktree 识别与 Cmd+K 命令面板。GPL-3.0 开源。"
+      content="獭库 RepoOtter 是一款 100% 离线开源的本地代码仓库管理与空间清理工具，支持毫秒级扫描、绿灯废纸篓安全清理 node_modules / target / .venv、系统缓存官方清理命令、依赖反查、Git Worktree 识别与 Cmd+K 命令面板。支持 macOS / Windows / Linux。"
     />
-    <meta name="theme-color" content="#09090B" />
-    <link rel="icon" href="/images/icon-small.png" />
+    <meta
+      name="keywords"
+      content="RepoOtter, 獭库, 代码仓库管理, 本地 Git 仓库工具, node_modules 清理, 开发者磁盘空间分析, Git Worktree, 依赖反查, 命令面板, 开源桌面应用, local git repository manager, clean node_modules, disk space analyzer"
+    />
+    <meta name="author" content="RepoOtter" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <link rel="canonical" href="https://www.repootter.dev/" />
+
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F8FAFC" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#09090B" />
+    <link rel="icon" type="image/png" href="/images/icon-small.png" />
     <link rel="apple-touch-icon" href="/images/icon-small.png" />
+
+    <!-- Open Graph -->
+    <meta property="og:site_name" content="獭库 RepoOtter" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://www.repootter.dev/" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:locale:alternate" content="en_US" />
     <meta property="og:title" content="獭库 RepoOtter · 散落本机的代码仓库，一处找齐、安全瘦身" />
     <meta
       property="og:description"
-      content="毫秒级离线扫描本机代码仓库，绿灯安全清理、系统缓存官方命令、依赖反查、Worktree 识别与 Cmd+K 命令面板。GPL-3.0 开源。"
+      content="毫秒级离线扫描本机代码仓库，绿灯安全清理可重建依赖与构建产物、系统缓存官方命令、依赖反查、Worktree 识别与 Cmd+K 命令面板。GPL-3.0 开源。"
     />
-    <meta property="og:image" content="https://www.repootter.dev/images/app-list-v5.webp" />
-    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://www.repootter.dev/images/og-cover.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="獭库 RepoOtter 桌面端界面与品牌标识" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="獭库 RepoOtter · 散落本机的代码仓库，一处找齐、安全瘦身" />
+    <meta
+      name="twitter:description"
+      content="100% 离线开源的本地代码仓库管理与安全瘦身工具：绿灯废纸篓清理、系统缓存官方命令、依赖反查、Worktree 识别与 Cmd+K 秒达编码现场。"
+    />
+    <meta name="twitter:image" content="https://www.repootter.dev/images/og-cover.png" />
+    <meta name="twitter:image:alt" content="獭库 RepoOtter 桌面端界面与品牌标识" />
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://www.repootter.dev/#website",
+            "url": "https://www.repootter.dev/",
+            "name": "獭库 RepoOtter",
+            "alternateName": ["RepoOtter", "獭库"],
+            "description": "散落本机的代码仓库，一处找齐、安全瘦身。100% 离线、GPL-3.0 开源桌面应用。",
+            "inLanguage": ["zh-CN", "en-US"]
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://www.repootter.dev/#software",
+            "name": "RepoOtter",
+            "alternateName": ["獭库", "獭库 RepoOtter"],
+            "applicationCategory": "DeveloperApplication",
+            "operatingSystem": "macOS, Windows, Linux",
+            "softwareVersion": "0.2.1-beta",
+            "url": "https://www.repootter.dev/",
+            "downloadUrl": "https://www.repootter.dev/#download",
+            "image": "https://www.repootter.dev/images/og-cover.png",
+            "screenshot": "https://www.repootter.dev/images/app-list-v5.webp",
+            "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+            "isAccessibleForFree": true,
+            "sameAs": ["https://github.com/leoz86/repo-otter"],
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "featureList": [
+              "毫秒级离线并发扫描本机 Git 仓库与多语言工程清单",
+              "绿灯安全清理可重建依赖与构建产物（node_modules、target、.venv 等）并可逆移入系统废纸篓",
+              "系统缓存清理与一键复制官方 CLI 清理命令",
+              "交互式 Treemap 磁盘空间透视与 AI 大模型权重文件雷达",
+              "直接依赖包反查（dep:）、Git Worktree 精准识别与只读工程体检",
+              "Cmd/Ctrl + K 全局命令面板与 IDE / 终端 / 自定义打开器直达",
+              "配置 JSON 备份、Markdown/CSV 资产导出与换机批量 git clone 脚本"
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://www.repootter.dev/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "RepoOtter 的「安全清理」会误删我的源代码或修改 Git 仓库吗？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "绝不会。Git 状态与索引全程通过 go-git 只读解析；绿灯清理使用与展示表隔离的独立安全白名单（排除 packages/build/bin/out/env 等多义目录），并叠加清单佐证与 Git 跟踪文件拦截，且一律经你二次确认后移入系统废纸篓，随时可还原。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "RepoOtter 会在什么情况下联网？会上传我的代码或路径吗？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "核心扫描、空间分析、依赖反查与清理 100% 离线运行。应用没有任何遥测或账号系统，仅在主动检查/自动更新以及（若启用的）安全漏洞查询时发起公开只读请求，绝不上传源码、路径或 .env 文件。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "下载后如何使用 MD5 验证安装包完整性？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "在 macOS 终端运行 md5 <安装包路径>，Linux 运行 md5sum <安装包路径>，Windows 运行 certutil -hashfile <安装包路径> MD5，将输出的 32 位哈希值与本页显示的 MD5 校验值比对一致即可。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "用了很多 git worktree，会被误判成重复克隆吗？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "不会。RepoOtter 自动识别关联 Git Worktree 及其主仓库路径，在项目列表中标注 Worktree 徽标，并在重复克隆统计中自动排除。"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
 
     <!-- Privacy-friendly website analytics (website only, never in desktop app) -->
     <script
@@ -36,6 +150,26 @@
   </head>
   <body class="antialiased bg-[#F8FAFC] text-slate-900 dark:bg-[#09090B] dark:text-zinc-100 selection:bg-indigo-500/20 selection:text-indigo-600 dark:selection:text-indigo-300">
     <div id="root"></div>
+    <noscript>
+      <main style="max-width:860px;margin:48px auto;padding:0 24px;font-family:sans-serif;line-height:1.7;">
+        <h1>獭库 RepoOtter · 散落本机的代码仓库，一处找齐、安全瘦身</h1>
+        <p>
+          獭库 RepoOtter 是一款纯原生轻量、100% 离线核心、GPL-3.0 开源的本地代码仓库管理与磁盘瘦身桌面工具，支持 macOS（Apple Silicon / Intel）、Windows（x64 / ARM64）与 Linux（x64 / ARM64）。
+        </p>
+        <h2>核心能力</h2>
+        <ul>
+          <li>毫秒级离线扫描本机代码目录，识别技术栈、语言占比、AI 模型大文件与 Git 状态（严格只读）。</li>
+          <li>绿灯安全清理可重建依赖与构建产物（node_modules、target、.next、.venv、Pods、.gradle 等），可逆移入系统废纸篓。</li>
+          <li>黄灯系统缓存汇总与一键复制官方 CLI 清理命令，精准识别 Git Worktree 避免误报重复克隆。</li>
+          <li>Cmd/Ctrl + K 全局命令面板、依赖包反查（dep:）、只读工程体检、JSON 备份与换机批量 git clone 脚本。</li>
+        </ul>
+        <p>
+          <a href="https://www.repootter.dev/releases">版本记录</a> ·
+          <a href="https://www.repootter.dev/privacy">隐私与联网说明</a> ·
+          <a href="https://github.com/leoz86/repo-otter">GitHub 开源仓库</a>
+        </p>
+      </main>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

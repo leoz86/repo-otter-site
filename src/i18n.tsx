@@ -9,13 +9,23 @@ import {
 } from "react";
 import { useLocation } from "react-router-dom";
 import {
+  DESCRIPTIONS,
+  PRIVACY_DESCRIPTIONS,
   PRIVACY_TITLES,
+  RELEASE_DESCRIPTIONS,
   RELEASE_TITLES,
   TITLES,
   translate,
   type Lang,
   type MessageKey,
 } from "./lib/i18n";
+
+const SITE_ORIGIN = "https://www.repootter.dev";
+
+function setMeta(selector: string, content: string) {
+  const el = document.querySelector<HTMLMetaElement>(selector);
+  if (el) el.content = content;
+}
 
 interface I18nValue {
   lang: Lang;
@@ -53,13 +63,29 @@ export function I18nProvider({ children }: { children: ReactNode }) {
   }, [lang]);
 
   useEffect(() => {
+    let title = TITLES[lang];
+    let desc = DESCRIPTIONS[lang];
+    let canonicalPath = "/";
     if (pathname.startsWith("/releases")) {
-      document.title = RELEASE_TITLES[lang];
+      title = RELEASE_TITLES[lang];
+      desc = RELEASE_DESCRIPTIONS[lang];
+      canonicalPath = "/releases";
     } else if (pathname.startsWith("/privacy")) {
-      document.title = PRIVACY_TITLES[lang];
-    } else {
-      document.title = TITLES[lang];
+      title = PRIVACY_TITLES[lang];
+      desc = PRIVACY_DESCRIPTIONS[lang];
+      canonicalPath = "/privacy";
     }
+    const url = `${SITE_ORIGIN}${canonicalPath}`;
+    document.title = title;
+    setMeta('meta[name="description"]', desc);
+    setMeta('meta[property="og:title"]', title);
+    setMeta('meta[property="og:description"]', desc);
+    setMeta('meta[property="og:url"]', url);
+    setMeta('meta[property="og:locale"]', lang === "en" ? "en_US" : "zh_CN");
+    setMeta('meta[name="twitter:title"]', title);
+    setMeta('meta[name="twitter:description"]', desc);
+    const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (canonical) canonical.href = url;
   }, [lang, pathname]);
 
   const toggleLanguage = useCallback(() => {

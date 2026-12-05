@@ -12,7 +12,7 @@ export function SpotlightCards() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl mb-14">
           <span className="text-xs font-mono font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
-            WHAT&apos;S IN 0.2.0
+            CORE CAPABILITIES
           </span>
           <h2 className="mt-2 text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
             {t("spotHeadingLine1")}

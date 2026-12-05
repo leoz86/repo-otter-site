@@ -15,6 +15,21 @@ export const PRIVACY_TITLES: Record<Lang, string> = {
   en: "Privacy & Network Usage · RepoOtter",
 };
 
+export const DESCRIPTIONS: Record<Lang, string> = {
+  zh: "獭库 RepoOtter 是一款 100% 离线开源的本地代码仓库管理与空间清理工具，支持毫秒级扫描、绿灯废纸篓安全清理 node_modules / target / .venv、系统缓存官方清理命令、依赖反查、Git Worktree 识别与 Cmd+K 命令面板。",
+  en: "RepoOtter is an open-source (GPL-3.0), 100% offline local Git repository manager & disk optimizer for macOS, Windows, and Linux. Safe reversible Trash cleanup, system cache prune commands, dependency reverse lookup, Git Worktree detection, and Cmd+K launcher.",
+};
+
+export const RELEASE_DESCRIPTIONS: Record<Lang, string> = {
+  zh: "查看獭库 RepoOtter 各版本完整更新日志、功能演进与历史发布记录，支持 macOS、Windows 与 Linux 多架构下载。",
+  en: "Browse full RepoOtter release notes, version history, and changelog across macOS, Windows, and Linux builds.",
+};
+
+export const PRIVACY_DESCRIPTIONS: Record<Lang, string> = {
+  zh: "獭库 RepoOtter 隐私与联网使用说明：桌面端 100% 本地扫描、严格只读 Git 解析、零账号零遥测，清晰披露每一项可选联网行为。",
+  en: "RepoOtter Privacy & Network Usage Policy: 100% local scanning, strictly read-only Git inspection, zero accounts, zero desktop telemetry, and transparent network disclosures.",
+};
+
 export const zh = {
   brandSub: "獭库",
   navPreview: "交互演示",

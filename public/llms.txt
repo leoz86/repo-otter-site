@@ -1,0 +1,21 @@
+# RepoOtter (獭库)
+
+> Local-first, open-source (GPL-3.0) desktop manager for scattered local Git repositories and developer disk space. Built with Go (mygo) + React for macOS, Windows, and Linux.
+
+## Key Capabilities
+- **Millisecond Offline Scanning**: Concurrently indexes local directories containing `.git` or project manifests (`package.json`, `go.mod`, `Cargo.toml`, `pyproject.toml`, `pom.xml`, `pubspec.yaml`, etc.).
+- **Safe Reversible Cleanup (Green-Light)**: Dedicated whitelist for regeneratable dependency/build directories (`node_modules`, `target`, `.next`, `.venv`, `Pods`, `.gradle`, etc.) with manifest corroboration and read-only git-tracked checks; moves only to OS Trash.
+- **System Cache Cleanup (Yellow-Light)**: Aggregates machine-wide caches (`~/.npm`, `~/go/pkg/mod`, `~/.pnpm-store`, Homebrew, Xcode DerivedData, etc.) with 1-click official CLI prune commands.
+- **Engineering X-Ray (Read-Only)**: Interactive Treemap disk visualization, AI model weight detection (`.gguf`, `.safetensors`, `.pt`, `.onnx`), direct dependency reverse lookup (`dep:<pkg>`), Git Worktree recognition, project-level Git email & `.env` health checks.
+- **Fast Launch & Command Palette**: `Cmd/Ctrl + K` global launcher, auto-detects IDEs (VS Code, Cursor, Windsurf, Trae, Zed, JetBrains) and terminals (Ghostty, iTerm2, Warp, Kitty, Alacritty, WezTerm, etc.), plus custom opener templates.
+- **Backup & Migration**: Export/import JSON configs, Markdown/CSV project inventories, and executable `git clone` migration scripts.
+
+## Privacy & Open Source
+- 100% offline core, zero accounts, zero telemetry in the desktop app, strictly read-only Git inspection via `go-git`.
+- License: GNU GPL v3.
+
+## Links
+- Website: https://www.repootter.dev/
+- Releases: https://www.repootter.dev/releases
+- Privacy & Network Policy: https://www.repootter.dev/privacy
+- Source Code: https://github.com/leoz86/repo-otter
