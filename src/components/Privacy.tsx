@@ -3,7 +3,7 @@ import { ArrowRight, Globe, ShieldCheck } from "lucide-react";
 import { useI18n } from "../i18n";
 
 export function Privacy() {
-  const { lang, t } = useI18n();
+  const { lang, lp, t } = useI18n();
 
   return (
     <section
@@ -93,7 +93,7 @@ export function Privacy() {
               </div>
             </div>
             <Link
-              to="/privacy"
+              to={lp("/privacy")}
               className="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline shrink-0"
             >
               <span>{t("privFullLink")}</span>

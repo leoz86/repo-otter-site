@@ -3,7 +3,7 @@ import { ArrowLeft, BarChart3, CheckCircle2, Globe, HardDrive, Lock, ShieldCheck
 import { useI18n } from "../i18n";
 
 export function PrivacyPage() {
-  const { lang, t } = useI18n();
+  const { lang, lp, t } = useI18n();
   const isZh = lang === "zh";
 
   return (
@@ -11,7 +11,7 @@ export function PrivacyPage() {
       <div className="absolute inset-0 hero-pattern pointer-events-none" />
       <div className="relative mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         <Link
-          to="/"
+          to={lp("/")}
           className="inline-flex items-center gap-1.5 text-xs font-mono font-medium text-slate-500 hover:text-indigo-600 dark:text-zinc-400 dark:hover:text-indigo-400 transition-colors mb-4"
         >
           <ArrowLeft size={13} />
@@ -211,7 +211,7 @@ export function PrivacyPage() {
                 {isZh ? "在 GitHub 审查源码" : "Audit Source on GitHub"}
               </a>
               <Link
-                to="/#download"
+                to={lp("/#download")}
                 className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-900 px-4 py-2 text-xs font-semibold text-slate-700 dark:text-zinc-200 hover:border-indigo-400 transition-colors"
               >
                 {t("navCta")}

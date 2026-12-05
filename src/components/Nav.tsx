@@ -4,7 +4,7 @@ import { useTheme } from "../lib/theme";
 import { useRelease } from "../lib/release";
 
 export function Nav() {
-  const { lang, toggleLanguage, t } = useI18n();
+  const { lang, lp, switchPath, t } = useI18n();
   const { siteDark, toggleSiteTheme } = useTheme();
   const { versionDisplay } = useRelease();
 
@@ -13,7 +13,7 @@ export function Nav() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
         {/* 品牌标识 */}
         <div className="flex items-center gap-2 shrink-0">
-          <Link to="/" className="flex items-center gap-2.5 group">
+          <Link to={lp("/")} className="flex items-center gap-2.5 group">
             <img
               src="/images/icon-small.png"
               alt="RepoOtter"
@@ -33,7 +33,7 @@ export function Nav() {
             </span>
           </Link>
           <Link
-            to="/releases"
+            to={lp("/releases")}
             className="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-mono font-medium bg-indigo-50 text-indigo-700 border border-indigo-200/80 dark:bg-indigo-500/10 dark:text-indigo-300 dark:border-indigo-500/25 hover:border-indigo-400 transition-colors"
           >
             {versionDisplay} · GPL-3.0
@@ -42,19 +42,19 @@ export function Nav() {
 
         {/* 核心导航 */}
         <nav className="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-600 dark:text-zinc-400">
-          <Link to="/#preview" className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
+          <Link to={lp("/#preview")} className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
             {t("navPreview")}
           </Link>
-          <Link to="/#xray" className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
+          <Link to={lp("/#xray")} className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
             {t("navXray")}
           </Link>
-          <Link to="/privacy" className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
+          <Link to={lp("/privacy")} className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
             {t("navPrivacy")}
           </Link>
-          <Link to="/releases" className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
+          <Link to={lp("/releases")} className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
             {t("footReleases")}
           </Link>
-          <Link to="/#download" className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
+          <Link to={lp("/#download")} className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
             {t("navDownload")}
           </Link>
         </nav>
@@ -81,14 +81,14 @@ export function Nav() {
             </span>
           </button>
 
-          <button
-            type="button"
-            onClick={toggleLanguage}
-            className="px-2.5 py-1.5 rounded-lg text-xs font-mono font-medium bg-slate-100 hover:bg-slate-200/80 text-slate-700 border border-slate-200 dark:bg-zinc-900 dark:hover:bg-zinc-800 dark:text-zinc-300 dark:border-zinc-800 transition-colors cursor-pointer"
-            title="Switch Language"
+          <Link
+            to={switchPath}
+            hrefLang={lang === "zh" ? "en" : "zh-CN"}
+            className="px-2.5 py-1.5 rounded-lg text-xs font-mono font-medium bg-slate-100 hover:bg-slate-200/80 text-slate-700 border border-slate-200 dark:bg-zinc-900 dark:hover:bg-zinc-800 dark:text-zinc-300 dark:border-zinc-800 transition-colors"
+            title={lang === "zh" ? "Switch to English" : "切换到简体中文"}
           >
             <span>{lang === "zh" ? "中 / EN" : "EN / 中"}</span>
-          </button>
+          </Link>
 
           <a
             href="https://github.com/leoz86/repo-otter"
@@ -108,7 +108,7 @@ export function Nav() {
           </a>
 
           <Link
-            to="/#download"
+            to={lp("/#download")}
             className="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 dark:bg-indigo-500 dark:hover:bg-indigo-600 text-white shadow-sm shadow-indigo-600/20 transition-all"
           >
             {t("navCta")}

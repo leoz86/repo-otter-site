@@ -8,7 +8,7 @@ import { useRelease } from "../lib/release";
 type NoteFilter = "current" | "all";
 
 export function ReleasesPage() {
-  const { t, lang } = useI18n();
+  const { t, lang, lp } = useI18n();
   const { record, loading, error, reload } = useRelease();
   const [noteFilter, setNoteFilter] = useState<NoteFilter>("current");
 
@@ -24,7 +24,7 @@ export function ReleasesPage() {
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-8 border-b border-slate-200/80 dark:border-zinc-800/80">
           <div>
             <Link
-              to="/"
+              to={lp("/")}
               className="inline-flex items-center gap-1.5 text-xs font-mono font-medium text-slate-500 hover:text-indigo-600 dark:text-zinc-400 dark:hover:text-indigo-400 transition-colors mb-4"
             >
               <ArrowLeft size={13} />
@@ -198,7 +198,7 @@ export function ReleasesPage() {
 
                         {isLatest && (
                           <Link
-                            to="/#download"
+                            to={lp("/#download")}
                             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 dark:bg-indigo-500/15 dark:hover:bg-indigo-500/25 dark:text-indigo-300 dark:border-indigo-500/30 transition-colors"
                           >
                             <Download size={13} />
@@ -245,7 +245,7 @@ export function ReleasesPage() {
         {/* 底部操作区 */}
         <div className="mt-12 pt-6 border-t border-slate-200/80 dark:border-zinc-800/80 flex flex-wrap items-center justify-between gap-4">
           <Link
-            to="/"
+            to={lp("/")}
             className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 dark:bg-indigo-500 dark:hover:bg-indigo-600 px-4 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-sm transition-colors"
           >
             <ArrowLeft size={14} />

@@ -15,7 +15,8 @@
 - License: GNU GPL v3.
 
 ## Links
-- Website: https://www.repootter.dev/
-- Releases: https://www.repootter.dev/releases
-- Privacy & Network Policy: https://www.repootter.dev/privacy
+- Website (ZH): https://www.repootter.dev/
+- Website (EN): https://www.repootter.dev/en
+- Releases (ZH / EN): https://www.repootter.dev/releases | https://www.repootter.dev/en/releases
+- Privacy & Network Policy (ZH / EN): https://www.repootter.dev/privacy | https://www.repootter.dev/en/privacy
 - Source Code: https://github.com/leoz86/repo-otter
