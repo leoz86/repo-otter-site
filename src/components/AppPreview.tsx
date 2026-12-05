@@ -1032,8 +1032,8 @@ export function AppPreview() {
           </span>
           <span>
             {isZh
-              ? "1:1 还原 0.2.0-beta 实机界面 · 点击下方功能点直达体验，也可自由操作窗口内所有控件"
-              : "Interactive 0.2.0-beta replica · Jump to any workflow or explore freely inside the window"}
+              ? `1:1 还原 ${version} 实机界面 · 点击下方功能点直达体验，也可自由操作窗口内所有控件`
+              : `Interactive ${version} replica · Jump to any workflow or explore freely inside the window`}
           </span>
         </div>
       </div>
@@ -1075,7 +1075,7 @@ export function AppPreview() {
           <div className="flex items-center gap-2 pr-1">
             <img src="/images/icon-small.png" alt="RepoOtter" className="w-6 h-6 rounded-md" />
             <div className="leading-tight">
-              <div className="text-xs font-bold">RepoOtter</div>
+              <div className="font-brand text-[13px] font-bold">RepoOtter</div>
               <div className={`text-[10px] font-mono ${faint}`}>
                 {isZh
                   ? `${projects.length} 个项目 · 共 ${formatMB(totalProjectsMB)}`
@@ -2504,21 +2504,22 @@ export function AppPreview() {
           {/* ===================== TAB 4: 关于 · 备份与换机迁移（还原 app-backup-v5） ===================== */}
           {tab === "about" && (
             <div className="lg:col-span-12 p-6 space-y-6 overflow-y-auto max-h-[580px]">
-              <div className="flex items-center gap-4">
-                <img src="/images/icon-small.png" alt="RepoOtter" className="w-14 h-14 rounded-2xl" />
-                <div>
-                  <div className="flex items-center gap-2.5">
-                    <h3 className="text-lg font-bold">{isZh ? "獭库 RepoOtter" : "RepoOtter"}</h3>
-                    <span className={`px-2 py-0.5 rounded-md border ${border} font-mono text-[11px] ${faint}`}>
-                      v{version}
-                    </span>
-                  </div>
-                  <p className={`text-xs ${muted} mt-1`}>
-                    {isZh
-                      ? "扫描本机目录里的项目，弄清它们叫什么、占多大空间、用什么技术写的；所有分析在本地完成。"
-                      : "Local-first developer repository inventory, space X-Ray, safe Trash cleanup & launcher."}
-                  </p>
+              <div className="space-y-2.5">
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <img
+                    src="/images/logo-lockup-cobalt.webp"
+                    alt="RepoOtter 獭库"
+                    className="h-11 w-auto select-none"
+                  />
+                  <span className={`px-2 py-0.5 rounded-md border ${border} font-mono text-[11px] ${faint}`}>
+                    v{version}
+                  </span>
                 </div>
+                <p className={`text-xs ${muted}`}>
+                  {isZh
+                    ? "扫描本机目录里的项目，弄清它们叫什么、占多大空间、用什么技术写的；所有分析在本地完成。"
+                    : "Local-first developer repository inventory, space X-Ray, safe Trash cleanup & launcher."}
+                </p>
               </div>
 
               <div className={`rounded-xl border ${border} ${panelBg} p-4`}>

@@ -9,10 +9,22 @@ export function Footer() {
   return (
     <footer className="bg-[#F8FAFC] dark:bg-[#09090B] border-t border-slate-200 dark:border-zinc-800/80 py-10 text-xs text-slate-500 dark:text-zinc-500 transition-colors">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-        <div className="flex items-center gap-2">
-          <span className="font-bold text-slate-800 dark:text-zinc-200">RepoOtter 獭库</span>
-          <span>·</span>
-          <span className="font-mono">{versionDisplay} · GPL-3.0</span>
+        <div className="flex flex-wrap items-center gap-3">
+          <Link to="/" className="inline-flex items-center group" aria-label="RepoOtter 獭库">
+            <img
+              src="/images/logo-lockup-light.webp"
+              alt="RepoOtter 獭库"
+              className="h-9 w-auto block dark:hidden select-none group-hover:scale-[1.02] transition-transform"
+            />
+            <img
+              src="/images/logo-lockup-dark.webp"
+              alt="RepoOtter 獭库"
+              className="h-9 w-auto hidden dark:block select-none group-hover:scale-[1.02] transition-transform"
+            />
+          </Link>
+          <span className="font-mono text-slate-400 dark:text-zinc-500">
+            {versionDisplay} · GPL-3.0
+          </span>
         </div>
         <div className="flex flex-wrap items-center gap-6">
           <a

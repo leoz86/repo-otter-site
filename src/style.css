@@ -1,5 +1,35 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "Rubik Brand";
+  src: url("./assets/fonts/rubik-brand.woff2") format("woff2");
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Resource Han Rounded Brand";
+  src: url("./assets/fonts/rhr-brand-medium.woff2") format("woff2");
+  font-weight: 400 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Resource Han Rounded Brand";
+  src: url("./assets/fonts/rhr-brand-bold.woff2") format("woff2");
+  font-weight: 600 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+.font-brand {
+  font-family: "Rubik Brand", "Resource Han Rounded Brand", "Inter", -apple-system, BlinkMacSystemFont,
+    "PingFang SC", "Microsoft YaHei", sans-serif;
+  letter-spacing: -0.02em;
+}
+
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {

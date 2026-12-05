@@ -19,10 +19,16 @@ export function Nav() {
               alt="RepoOtter"
               className="w-8 h-8 rounded-lg shadow-sm shadow-indigo-600/25 group-hover:scale-105 transition-transform"
             />
-            <span className="font-bold text-base tracking-tight text-slate-900 dark:text-white">
+            <span className="font-brand font-bold text-[17px] text-slate-900 dark:text-[#FCF5E6]">
               RepoOtter
             </span>
-            <span className="hidden sm:inline font-medium text-xs text-slate-500 dark:text-zinc-400">
+            <span
+              className={
+                lang === "zh"
+                  ? "hidden sm:inline font-brand font-bold text-[13px] text-indigo-700/85 dark:text-[#FCF5E6]/75"
+                  : "hidden sm:inline font-medium text-xs text-slate-500 dark:text-zinc-400"
+              }
+            >
               {t("brandSub")}
             </span>
           </Link>
