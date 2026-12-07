@@ -3,7 +3,7 @@ import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 
 const ORIGIN = "https://www.repootter.dev";
-const VERSION = "0.2.3-beta";
+const VERSION = "0.2.4-beta";
 
 interface StaticRouteSpec {
   /** Output file path relative to dist/ (e.g. "en.html" serves /en with HTTP 200 on Cloudflare Assets). */

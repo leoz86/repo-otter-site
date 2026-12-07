@@ -1,4 +1,4 @@
-export const FALLBACK_VERSION = "0.2.3-beta";
+export const FALLBACK_VERSION = "0.2.4-beta";
 export const RELEASE_BASE_URL = "https://releases.repootter.dev";
 export const STATIC_BASE_URL = "https://static.repootter.dev";
 export const MD5SUMS_URL = `${RELEASE_BASE_URL}/MD5SUMS`;
